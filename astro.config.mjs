@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config'
 import sitemap from '@astrojs/sitemap'
 import tailwindcss from '@tailwindcss/vite'
+import agentReady from './agent-ready/integration.mjs'
 
 export default defineConfig({
   site: 'https://bighornthreads.com',
@@ -25,6 +26,15 @@ export default defineConfig({
         '/blog/screen-printing-vs-embroidery-construction/',
         '/industries/construction-trades/las-vegas/',
       ].some((path) => page.includes(path)),
+    }),
+    // AI-agent readiness: markdown copies, Content-Signal, Link headers, Pages _routes.json. Client site, so ai-train=no.
+    agentReady({
+      aiTrain: 'no',
+      platform: 'cloudflare',
+      routesExclude: [
+        '/images/*', '/email/*', '/scripts/*', '/favicon.ico', '/favicon-16x16.png', '/favicon-32x32.png',
+        '/favicon-48x48.png', '/apple-touch-icon.png', '/icon-192.png', '/icon-512.png', '/site.webmanifest',
+      ],
     }),
   ],
   vite: {
