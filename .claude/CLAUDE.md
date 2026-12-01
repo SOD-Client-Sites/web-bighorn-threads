@@ -8,16 +8,18 @@
 
 ## Tech Stack
 
-- **Framework:** Astro 6.x (static output / SSG)
+- **Framework:** Astro 7.x (static pages, plus Cloudflare Pages Functions in `functions/`)
 - **Styling:** Tailwind CSS 4.x via `@tailwindcss/vite`
 - **Sitemap:** `@astrojs/sitemap`
-- **Hosting:** Cloudflare Pages (via Wrangler)
+- **Hosting:** Cloudflare Pages project `bighorn-threads`, deployed by GitHub Actions
 - **Domain:** bighornthreads.com
 
 ## Folder Structure
 
 ```
+functions/          # Pages Functions: form endpoints (api/), catalog page 1, agent-ready middleware
 src/
+├── assets/         # Images processed at build time
 ├── layouts/        # BaseLayout with SEO head, header, footer
 ├── components/     # Reusable UI components (Hero, CTA, etc.)
 ├── pages/          # Astro pages (each = a route)
@@ -30,7 +32,7 @@ public/
 ├── _headers        # CF Pages cache headers
 └── favicon.svg     # Site favicon
 docs/               # Architecture, decisions, setup docs
-spec/               # Implementation plans
+spec/               # Original build plan (historical)
 ```
 
 ## Design
@@ -47,7 +49,7 @@ npm run preview  # Preview production build
 
 ## Deploy
 
-Push to `master` → GitHub Actions builds and deploys to Cloudflare Pages. Pushes need Charles's approval.
+Push to `master` → GitHub Actions builds and deploys to Cloudflare Pages.
 
 ## Coding Conventions
 
@@ -60,9 +62,9 @@ Push to `master` → GitHub Actions builds and deploys to Cloudflare Pages. Push
 
 ## Rules
 
-- Always check `/spec/plan.md` before starting a new phase
+- `spec/plan.md` is historical; check `docs/ARCHITECTURE.md` and `docs/DECISIONS.md` for how the site works now
 - Every page must have unique meta tags — no shared titles
 - JSON-LD LocalBusiness schema on every page
-- No client-side rendering — everything is pre-rendered HTML
+- Pages are pre-rendered HTML; server code lives only in `functions/`, and client scripts stay small (forms, tracking)
 - Phone numbers use `tel:+17029048923` format (E.164)
 - "A VP Promos brand" in footer (entity connection)

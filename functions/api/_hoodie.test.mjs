@@ -106,3 +106,18 @@ test('landing-page offers reject unknown and inherited object keys before GHL', 
     assert.equal(result.calls.some(({ url }) => url.includes('leadconnectorhq.com')), false)
   }
 })
+
+test('summer long-sleeve quotes are tagged by campaign, not as company-store leads', async () => {
+  const result = await submit({ offer: undefined, campaign: 'summer-long-sleeves', quantity: '25' })
+  assert.equal(result.status, 200)
+  const tags = result.calls.find(({ url }) => url.endsWith('/tags')).body.tags
+  assert.deepEqual(tags, ['summer-long-sleeves', 'industry-trades'])
+})
+
+test('unknown campaigns, or a campaign mixed with an offer, are rejected', async () => {
+  for (const overrides of [{ offer: undefined, campaign: 'made-up' }, { campaign: 'summer-long-sleeves' }]) {
+    const result = await submit(overrides)
+    assert.equal(result.status, 400)
+    assert.equal(result.calls.some(({ url }) => url.includes('leadconnectorhq.com')), false)
+  }
+})

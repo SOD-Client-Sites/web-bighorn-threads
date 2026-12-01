@@ -51,7 +51,7 @@ Every form posts to a Pages Function in `functions/api/`, and all of them run th
 |---|---|---|
 | `contact.js` | /contact, /get-a-quote | `contact-quote-request` |
 | `quote-request.js` | product-page quote modal | `contact-quote-request` |
-| `lp-optin.js` | /get-started/<vertical>, /offers/safety-hoodie, /offers/embroidered-polos, /offers/custom-hoodies | `company-store-lead` + `industry-<vertical>`, or the offer tag (`safety-hoodie-19`, `embroidered-polo-40`, `custom-hoodie-25`) |
+| `lp-optin.js` | /get-started/<vertical>, /get-started/summer-long-sleeves, /offers/safety-hoodie, /offers/embroidered-polos, /offers/custom-hoodies | `company-store-lead` + `industry-<vertical>`, or the offer tag (`safety-hoodie-19`, `embroidered-polo-40`, `custom-hoodie-25`), or the campaign tag (`summer-long-sleeves`, quote request, not a company-store lead) |
 | `demo-optin.js` | /demo | `company-store-lead` |
 | `convert-request.js` | /preview | `company-store-lead` + opportunity in Company Store Requested |
 | `event-optin.js` | /win | `event-golf-tournament` (server allowlist) |
