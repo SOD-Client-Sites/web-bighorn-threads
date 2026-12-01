@@ -52,7 +52,7 @@ promoted to a real role (spec labels / SKUs), per Agronomy Workshop.
 - **Display**: `Big Shoulders Display` — heavy/extra-bold, condensed. Headlines, hero. Tight tracking.
 - **Subheading**: `Barlow Condensed` — section eyebrows, kickers (uppercase, tracked +0.08em).
 - **Body**: `Barlow` — 400/500, line-height 1.6. All running copy.
-- **Mono**: `JetBrains Mono` — **SKUs, spec labels, price chips, category tags, technical
+- **Mono**: `Barlow Condensed` (JetBrains Mono retired) — **SKUs, spec labels, price chips, category tags, technical
   badges.** Wide tracking (+0.08em), small (11–12px), uppercase. This is the "spec-sheet"
   signal that says industrial, not fashion.
 - **Scale (px)**: 12 · 14 · 16 · 20 · 28 · 40 · 56 · 72
@@ -125,7 +125,7 @@ pages into a real nav structure (see §10 IA in the audit).
 > meets field-tested trade company. Warm light "Concrete" `#f4f2ee` canvas, white product
 > panels, Charcoal `#1a1714` text, a single Gold `#C19B3D` accent. Dark navy appears ONLY
 > as full-bleed photographic bands with a tint, never flat fill. Big Shoulders Display
-> for condensed industrial headlines, Barlow body, JetBrains Mono for SKUs and spec
+> for condensed industrial headlines, Barlow body, Barlow Condensed for SKUs and spec
 > labels. Flat surfaces, 1px borders, sharp 0–4px corners, zero soft shadows. Real
 > photography is mandatory and structural. Sections alternate background so long pages
 > have rhythm. One primary CTA per view.

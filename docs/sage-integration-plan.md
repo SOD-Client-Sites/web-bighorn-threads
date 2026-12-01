@@ -1,6 +1,6 @@
 # SAGE Integration Plan — bighornthreads.com
 
-**Status:** Discovery complete 2026-04-20. Ready to build.
+**Status:** Historical plan (discovery 2026-04-20). What shipped differs: Pages Functions in `functions/api/sage/` with `caches.default`, product pages at `/product/?id=`, quotes go to GHL, keys `SAGE_CONNECT_AUTH_KEY` / `SAGE_CONNECT_ADMIN_*`. No standalone Worker, KV, Supabase, `/p/[spc]` or `/quote`.
 **Depends on:** Credentials in `.env`, firecrawl extras (supplier docs, terms of use, new-features) pending.
 **Discovery artifacts:** `docs/sage-discovery/*.md` + `C:/Users/charl/sage_docs/` (firecrawl raw).
 

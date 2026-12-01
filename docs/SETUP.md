@@ -51,5 +51,5 @@ npm run deploy:pages
 ## Contact Info (for site content)
 
 - Phone: 702.904.8923
-- Email: info@vp-promos.com
+- Email: info@bighornthreads.com
 - Location: Las Vegas, NV

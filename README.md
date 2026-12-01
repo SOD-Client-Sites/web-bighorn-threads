@@ -24,7 +24,7 @@ Reviewed pushes to `master` build and deploy automatically through `.github/work
 |-------|------|
 | Framework | Astro 7 (SSG) |
 | Styling | Tailwind CSS 4 |
-| Typography | Space Grotesk + Inter + JetBrains Mono |
+| Typography | Big Shoulders Display + Barlow + Barlow Condensed |
 | Hosting | Cloudflare Pages |
 | SEO | Sitemap, JSON-LD schema, per-page meta |
 

@@ -1,6 +1,8 @@
+> **Historical.** The site is live (see the command-center `CONTEXT.md` for current status). Unchecked boxes below were not maintained and do not mean the work is outstanding.
+
 # Bighorn Threads — Implementation Plan
 
-## Phase 0: Scaffold (CURRENT)
+## Phase 0: Scaffold
 - [x] Project structure and config files
 - [x] Astro + Tailwind + sitemap setup
 - [x] CLAUDE.md, README, docs
