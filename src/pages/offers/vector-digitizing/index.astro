@@ -6,22 +6,39 @@ import { ART_FILE_TYPES, artServices } from '@/data/artServices.js'
 const services = Object.entries(artServices)
 const accept = ART_FILE_TYPES.map((ext) => `.${ext}`).join(',')
 const faqs = [
+  { q: 'What is embroidery digitizing?', a: 'Embroidery digitizing turns a logo into a stitch file that tells an embroidery machine where every stitch goes, in what order, and in which thread color. A logo image cannot be stitched until it is digitized.' },
+  { q: 'How much does embroidery digitizing cost?', a: 'Left chest or cap digitizing is $49 and a jacket back is $99. Logo to vector is $49, a detailed logo or mascot is $89, and the vector plus digitizing bundle is $79. We confirm the price before any work starts.' },
   { q: 'Is this auto-traced?', a: 'No. A designer redraws your artwork by hand. Auto-trace leaves wobbly edges and extra points that print and stitch badly.' },
   { q: 'What files do I get back?', a: 'Vector orders come back as AI, EPS, SVG and PDF files. Digitizing orders come back as the stitch file your machine needs, such as DST or PES.' },
   { q: 'Are edits included?', a: 'Yes. We revise the file until it matches your artwork, at no extra charge.' },
   { q: 'When do I pay?', a: 'Not today. We review your file, confirm the price and timing, and only bill you after you approve the order.' },
+  { q: 'Do I need a new stitch file for every order?', a: 'No. A stitch file is made for a design at a size, so you can reuse it on later orders. A much larger or smaller logo, such as a jacket back, needs its own file.' },
+  { q: 'What is the difference between vector art and a stitch file?', a: 'Vector art (AI, EPS, SVG, PDF) is for printing, signs, and screen printing. A stitch file (DST, PES) is only for embroidery machines. Many businesses need both, which is why we offer a bundle.' },
 ]
+const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Embroidery digitizing and vector art',
+  serviceType: 'Embroidery digitizing and logo vectorization',
+  provider: { '@id': 'https://bighornthreads.com/#organization' },
+  areaServed: { '@type': 'Country', name: 'United States' },
+  url: 'https://bighornthreads.com/offers/vector-digitizing/',
+  offers: services.map(([, s]) => ({ '@type': 'Offer', name: s.label, price: s.price, priceCurrency: 'USD' })),
+}
 const inputCls = 'w-full rounded border border-hairline bg-panel px-4 py-2.5 text-base text-charcoal placeholder:text-ash focus:border-gold-500 focus:outline-none focus:ring-2 focus:ring-gold-500/25'
 const labelCls = 'mb-1 block font-mono text-[11px] font-bold uppercase tracking-[0.15em] text-gold-700'
 ---
 
 <LandingLayout
-  title="Vector Art & Embroidery Digitizing From $49 | Bighorn Threads"
-  description="Send your logo. A real designer redraws it as clean vector art or an embroidery stitch file. From $49, free edits, no payment until you approve."
+  title="Embroidery Digitizing & Vector Art Service From $49 | Bighorn Threads"
+  description="Embroidery digitizing and logo vector art service from $49. A real designer redraws your logo as a DST or PES stitch file or clean vector art. Free edits, no payment until you approve."
   canonical="https://bighornthreads.com/offers/vector-digitizing/"
-  noindex={true}
+  noindex={false}
   standalone={true}
 >
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
   <div class="mx-auto grid max-w-6xl gap-12 px-4 py-12 sm:px-6 lg:grid-cols-[1fr_1.05fr] lg:py-16">
     <section aria-labelledby="art-heading">
       <p class="font-mono text-[13px] font-semibold uppercase tracking-[0.08em] text-gold-700">Vector art · Embroidery digitizing</p>
@@ -87,6 +104,15 @@ const labelCls = 'mb-1 block font-mono text-[11px] font-bold uppercase tracking-
       </div>
     </section>
   </div>
+
+  <section class="border-t border-hairline bg-paper py-14" aria-labelledby="about-heading">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6"><div class="max-w-3xl text-lg leading-relaxed text-charcoal">
+      <h2 id="about-heading" class="mb-4 font-heading text-3xl font-extrabold uppercase tracking-tight">What embroidery digitizing is, and when you need it</h2>
+      <p class="speakable-answer mb-5">Embroidery digitizing turns your logo into a stitch file, such as DST or PES, that tells an embroidery machine where each stitch goes, in what order, and in which color. You need it once per logo and size before anything can be embroidered: a left chest or cap file covers polos, shirts, and hats, and a jacket back needs its own larger file.</p>
+      <p class="mb-5">Vector art is the printing version of the same job. It redraws a blurry or pixelated logo as clean shapes (AI, EPS, SVG, PDF) that scale to any size for screen printing, signs, and trucks. Auto-trace tools guess at the edges, which is why we redraw by hand.</p>
+      <p>Learn more in <a href="/blog/logo-digitizing-101-embroidery/" class="text-gold-700 underline decoration-gold-500/40 underline-offset-4 hover:decoration-gold-500">logo digitizing 101</a>, <a href="/blog/embroidery-file-formats-explained/" class="text-gold-700 underline decoration-gold-500/40 underline-offset-4 hover:decoration-gold-500">embroidery file formats explained</a>, and <a href="/blog/vector-logo-file-setup-for-embroidery/" class="text-gold-700 underline decoration-gold-500/40 underline-offset-4 hover:decoration-gold-500">vector logo file setup</a>. Ordering embroidered apparel too? See <a href="/custom-polo-shirts/" class="text-gold-700 underline decoration-gold-500/40 underline-offset-4 hover:decoration-gold-500">custom polo shirts</a> and <a href="/custom-work-shirts/" class="text-gold-700 underline decoration-gold-500/40 underline-offset-4 hover:decoration-gold-500">custom work shirts</a>.</p>
+    </div></div>
+  </section>
 </LandingLayout>
 
 <script>

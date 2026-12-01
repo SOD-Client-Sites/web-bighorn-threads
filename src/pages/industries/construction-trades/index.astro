@@ -91,6 +91,14 @@ const serviceSchema = {
   url: 'https://bighornthreads.com/industries/construction-trades/',
 }
 
+const faqs = [
+ { q: 'Do you ship anywhere in the US?', a: 'Yes. Bighorn Threads is based in Las Vegas and ships anywhere in the US, to one address or several, including job sites and employees\' homes. Shipping is priced in your quote.' },
+ { q: 'Do I see a proof first?', a: 'Yes. You see a proof of the garment, colors, and logo placement before you approve anything. Your quote lists what you are getting and what it costs before the order goes ahead.' },
+ { q: 'Who makes the garments?', a: 'We work with production partners and pick the one that suits your job. We run the order: garment, decoration, proof, and delivery.' },
+ { q: 'Can my crew order their own sizes?', a: 'Yes, through a private company store of approved gear. Your proposal spells out any setup or monthly charge.' },
+ { q: 'Do you handle hi-vis and FR gear?', a: 'Yes. Your safety lead picks the rating the job calls for, such as ANSI/ISEA 107 for hi-vis or NFPA 2112 and NFPA 70E for FR. We source garments made to it and follow the garment maker\'s instructions for any logo.' },
+]
+const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }
 const arrow = 'M13 7l5 5m0 0l-5 5m5-5H6'
 ---
 
@@ -222,6 +230,21 @@ const arrow = 'M13 7l5 5m0 0l-5 5m5-5H6'
  </div>
  </section>
 
+ <!-- ════ FAQ — paper ════ -->
+ <section class="border-y border-hairline bg-paper py-20 sm:py-24">
+ <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+ <h2 class="mb-8 font-heading text-3xl font-extrabold uppercase tracking-tight sm:text-4xl">Construction apparel questions, answered.</h2>
+ <div class="space-y-5">
+ {faqs.map((f) => (
+ <div class="border border-hairline bg-panel p-6">
+ <h3 class="mb-3 font-heading text-lg font-bold text-charcoal">{f.q}</h3>
+ <p class="leading-relaxed text-ash">{f.a}</p>
+ </div>
+ ))}
+ </div>
+ </div>
+ </section>
+
  <!-- ════ CTA BAND — concrete ════ -->
  <section class="bg-concrete py-20 sm:py-28">
  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -252,4 +275,5 @@ const arrow = 'M13 7l5 5m0 0l-5 5m5-5H6'
  <script type="application/ld+json" set:html={JSON.stringify(breadcrumb)} />
 
  <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+ <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 </BaseLayout>

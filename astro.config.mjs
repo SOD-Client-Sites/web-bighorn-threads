@@ -25,6 +25,8 @@ export default defineConfig({
         '/blog/rush-order-shirts-las-vegas-2-day-3-day-options/',
         '/blog/screen-printing-vs-embroidery-construction/',
         '/industries/construction-trades/las-vegas/',
+        '/safety-compliance/nevada-osha-heat-rules-2026/',
+        '/safety-compliance/nfpa-70e-embroidery-guide/',
       ].some((path) => page.includes(path)),
     }),
     // AI-agent readiness: markdown copies, Content-Signal, Link headers, Pages _routes.json. Client site, so ai-train=no.
