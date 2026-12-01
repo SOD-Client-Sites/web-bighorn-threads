@@ -22,6 +22,7 @@ const faqs = [
  { q: 'What fabrics work with sublimation printing?', a: 'Sublimation generally requires compatible polyester content or a purpose-made coating. Results on blends vary with polyester content, color, construction, and partner testing. Check the blank and the proof before production.' },
  { q: 'Sublimation vs screen printing: which is better?', a: 'Choose by fabric, garment color, artwork, quantity, feel, care, and price. Sublimation often fits compatible light polyester. Screen printing may fit cotton, blends, dark garments, or larger runs. The written quote confirms the method.' },
  { q: 'Sublimation vs DTF printing: which one for my use case?', a: 'Sublimation often fits compatible light polyester. DTF may support a broader set of garments and colors. Your quote confirms fabric compatibility, care, quantity, and price.' },
+ { q: 'Can you sublimate on a regular t-shirt?', a: 'Not a regular cotton one. Sublimation dye bonds only with polyester, so on 100% cotton the print fades and washes out. Use a white or light shirt that is all or mostly polyester, or choose DTF or screen printing for cotton.' },
  { q: 'Can sublimation print on dark fabrics?', a: 'Traditional sublimation uses translucent dye, so garment color affects the result. Ask us whether the dark product you picked can take the artwork or needs another method.' },
  { q: 'How long does sublimation last?', a: 'There is no universal life or wash count. Follow the exact product and decorator care instructions. Ask for testing or manufacturer documentation when durability is a purchasing requirement.' },
  { q: 'What\'s the minimum order for sublimation?', a: 'Your quote lists any minimum and setup charge. Send the quantity you need and request a written quote.' },
@@ -64,11 +65,11 @@ const speakableSchema = {
  <BlogLead />
  </div>
  </header>
- <BlogBody>
+ <BlogBody faqs={faqs}>
 
  <aside class="mb-10 border border-hairline bg-panel p-7">
  <p class="mb-3 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-gold-700">Quick Answer</p>
- <p class="text-lg leading-relaxed text-charcoal sm:text-xl speakable-answer">Sublimation uses heat and pressure to transfer dye into compatible polyester material. It often fits light polyester and full-color artwork. Your quote lists the blank, color, process, care instructions, minimum, and price.</p>
+ <p class="text-lg leading-relaxed text-charcoal sm:text-xl speakable-answer">Sublimation uses heat and pressure to transfer dye into compatible polyester material. It works on white or light polyester, not on regular cotton t-shirts: the dye only bonds with polyester, so on cotton it washes out. For cotton or dark shirts, DTF or screen printing is the better choice. Your quote lists the blank, color, process, care instructions, minimum, and price.</p>
  </aside>
 
  <h2 id="how-it-works" class="mt-12 mb-4 font-heading text-3xl font-bold tracking-tight text-charcoal">How Sublimation Printing Actually Works</h2>

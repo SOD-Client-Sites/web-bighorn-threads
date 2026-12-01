@@ -18,6 +18,8 @@ const post = {
 }
 
 const faqs = [
+ { q: 'What is a button-up work shirt called?', a: 'Usually just a work shirt. Suppliers also call it an industrial work shirt or uniform shirt, and heavier cotton versions are often called chambray or denim work shirts.' },
+ { q: 'What are the shirts mechanics wear called?', a: 'Mechanic shirts, also called shop shirts: short-sleeve poly-cotton button-ups with the shop logo on one chest and an oval name patch on the other.' },
  { q: 'What is a company shirt?', a: 'A company shirt is any branded shirt that identifies a business, typically a polo, t-shirt, work shirt, or hoodie with the company name and logo applied via embroidery or screen printing. Crews wear them so customers, suppliers, and sub-contractors can identify the business at a glance.' },
  { q: 'What are company shirts called?', a: 'They go by several names: branded apparel, corporate apparel, custom workwear, uniform shirts, logo wear, or company uniforms. In trades and construction, "crew shirts" or "service shirts" are common. The category is broader than just t-shirts. It includes polos, button-downs, hoodies, jackets, hi-vis vests, and hats.' },
  { q: 'What\'s the difference between embroidered and screen-printed company shirts?', a: 'Embroidery uses thread. Screen printing uses ink. Compare the exact garment, artwork, placement, quantity, care, durability needs, setup, and current quote before choosing a method.' },
@@ -34,7 +36,7 @@ const schema = {
  description: post.description,
  image: `https://bighornthreads.com${post.image}`,
  datePublished: post.isoDate,
- dateModified: '2026-08-21',
+ dateModified: '2026-12-01',
  author: { '@type': 'Organization', name: 'Bighorn Threads', url: 'https://bighornthreads.com/' },
  publisher: { '@type': 'Organization', name: 'Bighorn Threads', logo: { '@type': 'ImageObject', url: 'https://bighornthreads.com/images/logos/bighorn-logo-color.png' } },
  mainEntityOfPage: `https://bighornthreads.com/blog/${post.slug}/`,
@@ -88,7 +90,7 @@ const speakableSchema = {
  </div>
  </header>
 
- <BlogBody>
+ <BlogBody faqs={faqs}>
 
  <!-- Answer-first TL;DR -->
  <aside class="mb-10 border border-hairline bg-panel p-7">
@@ -99,6 +101,10 @@ const speakableSchema = {
  <h2 id="names" class="mt-12 mb-4 font-heading text-3xl font-bold tracking-tight text-charcoal">What Are Company Shirts Called?</h2>
  <p class="mb-6 text-lg leading-relaxed text-charcoal">The category goes by several names depending on industry: <strong>branded apparel</strong>, <strong>corporate apparel</strong>, <strong>custom workwear</strong>, <strong>uniform shirts</strong>, <strong>logo wear</strong>, or just <strong>company uniforms</strong>. In trades and construction, "crew shirts" and "service shirts" are common. Promotional industry distributors usually call the broader category "<a href="https://www.promoproducts.com/" rel="noopener" class="text-gold-700 underline decoration-gold-500/40 underline-offset-4 hover:decoration-gold-600">promotional products</a>" or "decorated apparel."</p>
  <p class="mb-6 text-lg leading-relaxed text-charcoal">It's worth knowing that "company shirt" is broader than just t-shirts. The category includes polos, button-down work shirts, hoodies, jackets, hi-vis safety apparel, hats, and even branded coveralls.</p>
+
+ <h2 id="work-shirt-names" class="mt-12 mb-4 font-heading text-3xl font-bold tracking-tight text-charcoal">What Are Work Shirts Called?</h2>
+ <p class="mb-6 text-lg leading-relaxed text-charcoal">A button-up shirt made for work is usually just called a <strong>work shirt</strong>. Suppliers also list it as an <strong>industrial work shirt</strong> or a <strong>uniform shirt</strong>. Heavier cotton versions with a classic cut are often called <strong>chambray</strong> or <strong>denim work shirts</strong>.</p>
+ <p class="mb-6 text-lg leading-relaxed text-charcoal">The short-sleeve button-up that auto shops use is a <strong>mechanic shirt</strong>, also called a <strong>shop shirt</strong>. It is usually a poly-cotton blend that holds up to frequent washing, with the shop logo on one side of the chest and an oval name patch on the other. Many shops pair it with work pants or swap it for coveralls on dirty jobs. Our <a href="/blog/red-kap-industrial-work-shirts-buyer-guide/" class="text-gold-700 underline decoration-gold-500/40 underline-offset-4 hover:decoration-gold-600">industrial work shirt buyer guide</a> compares the common styles.</p>
 
  <h2 id="types" class="mt-12 mb-4 font-heading text-3xl font-bold tracking-tight text-charcoal">The Main Types of Company Shirts</h2>
 

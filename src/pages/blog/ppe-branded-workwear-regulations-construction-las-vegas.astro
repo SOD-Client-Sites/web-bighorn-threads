@@ -126,7 +126,7 @@ const schema = {
  </div>
  </header>
 
-  <BlogBody>
+  <BlogBody faqs={schema["@graph"].find((n: any) => n["@type"] === "FAQPage").mainEntity.map((m: any) => ({ q: m.name, a: m.acceptedAnswer.text }))}>
 
    <div class="mb-10 border border-hairline bg-panel p-6">
     <h2 class="mb-3 font-heading text-lg font-bold uppercase tracking-[0.15em] text-gold-700">TL;DR</h2>

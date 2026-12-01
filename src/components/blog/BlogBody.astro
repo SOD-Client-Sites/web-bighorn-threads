@@ -1,6 +1,15 @@
 ---
 // Builds the contents list and mid-article CTA from the post's rendered HTML, so 47 posts stay unedited.
-const html = await Astro.slots.render('default')
+// Posts that pass `faqs` get them shown as a visible Q&A section, matching their FAQPage schema.
+interface Props { faqs?: { q: string; a: string }[] }
+const { faqs = [] } = Astro.props
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+const faqHtml = faqs.length
+  ? `<h2 id="questions" class="mt-12 mb-4 font-heading text-3xl font-bold tracking-tight text-charcoal">Questions, answered</h2><div class="mb-10 space-y-6">${faqs
+      .map((f) => `<div><h3 class="mb-2 font-heading text-xl font-bold text-charcoal">${esc(f.q)}</h3><p class="text-lg leading-relaxed text-charcoal">${esc(f.a)}</p></div>`)
+      .join('')}</div>`
+  : ''
+const html = (await Astro.slots.render('default')) + faqHtml
 const slugify = (s: string) => s.toLowerCase().replace(/&[a-z]+;/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 const toc: { id: string; label: string }[] = []
 const cleaned = html.replace(/<aside[^>]*>\s*<h2[^>]*>\s*In this article[\s\S]*?<\/aside>/i, '')
