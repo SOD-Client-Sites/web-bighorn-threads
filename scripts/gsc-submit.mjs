@@ -32,7 +32,7 @@ function normalizePath(p) {
   return p
 }
 // GOOGLE_SERVICE_ACCOUNT_KEY still points at the pre-migration Windows path on
-// some machines (/c/dev/...). Fall back to the seo-cli service-account location
+// some machines (/c/dev/...). Fall back to the google-search-console-cli service-account location
 // that the other Google connectors already use.
 const FALLBACK_KEY_PATHS = [
   `${homedir()}/Library/Application Support/Sales On Demand/seo-cli/service-account.json`,
