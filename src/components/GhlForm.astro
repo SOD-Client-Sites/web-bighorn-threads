@@ -1,0 +1,54 @@
+---
+// Embeds a native GoHighLevel form. GHL saves the contact, runs the
+// "00 Website Form Router" workflow, and redirects the visitor to
+// /thank-you/?form=<key>, where the GA4 and Meta lead events fire.
+interface Props {
+  formId: string
+  name: string
+  height: number
+  /** Thank-you key this form redirects with (?form=…) */
+  thanksKey: 'contact' | 'quote' | 'product' | 'art'
+  /** Lead event name sent to GA4 / Meta on the thank-you page */
+  leadName: string
+  params?: Record<string, string | number | undefined>
+  class?: string
+}
+const { formId, name, height, thanksKey, leadName, params = {}, class: className = '' } = Astro.props
+const qs = new URLSearchParams(
+  Object.entries(params)
+    .filter(([, v]) => v !== undefined && v !== '')
+    .map(([k, v]) => [k, String(v)]),
+).toString()
+const src = `https://api.leadconnectorhq.com/widget/form/${formId}${qs ? `?${qs}` : ''}`
+---
+
+<div class={className} data-ghl-lead={leadName} data-ghl-thanks={thanksKey}>
+  <iframe
+    src={src}
+    style={`width:100%;height:${height}px;border:none;border-radius:3px`}
+    id={`inline-${formId}`}
+    data-layout="{'id':'INLINE'}"
+    data-trigger-type="alwaysShow"
+    data-trigger-value=""
+    data-activation-type="alwaysActivated"
+    data-activation-value=""
+    data-deactivation-type="neverDeactivate"
+    data-deactivation-value=""
+    data-form-name={name}
+    data-height={height}
+    data-layout-iframe-id={`inline-${formId}`}
+    data-form-id={formId}
+    title={name}
+    loading="lazy"></iframe>
+  <script is:inline src="https://api.leadconnectorhq.com/js/form_embed.js" defer></script>
+  <script is:inline>
+    // Remember which form this page shows so /thank-you/ reports the same lead name as before.
+    ;(function () {
+      var el = document.currentScript && document.currentScript.parentElement
+      if (!el) return
+      try {
+        sessionStorage.setItem('bighorn_lead_form', JSON.stringify({ form: el.dataset.ghlThanks, name: el.dataset.ghlLead }))
+      } catch (_) {}
+    })()
+  </script>
+</div>

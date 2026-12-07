@@ -1,12 +1,9 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 
-import { onRequestPost as contact } from './contact.js'
 import { onRequestPost as convertRequest } from './convert-request.js'
 import { onRequestPost as demoOptin } from './demo-optin.js'
 import { onRequestPost as eventOptin } from './event-optin.js'
-import { onRequestPost as lpOptin } from './lp-optin.js'
-import { onRequestPost as quoteRequest } from './quote-request.js'
 import { normalizeSiteUrl } from './_validation.js'
 
 const ENV = {
@@ -70,12 +67,6 @@ async function invoke(handler, payload) {
 test('all lead endpoints preserve existing tags by separating upsert and tag-add calls', { concurrency: false }, async () => {
   const cases = [
     {
-      name: 'contact',
-      handler: contact,
-      body: { email: 'lead@example.com' },
-      tags: ['contact-quote-request'],
-    },
-    {
       name: 'demo-optin',
       handler: demoOptin,
       body: { company: 'Acme', contact: 'Ava Lee', email: 'lead@example.com', trade: 'Electrical' },
@@ -86,18 +77,6 @@ test('all lead endpoints preserve existing tags by separating upsert and tag-add
       handler: eventOptin,
       body: { firstName: 'Ava', lastName: 'Lee', email: 'lead@example.com', business: 'Acme', eventTag: 'event-golf-tournament' },
       tags: ['event-golf-tournament'],
-    },
-    {
-      name: 'lp-optin',
-      handler: lpOptin,
-      body: { vertical: 'trades', email: 'lead@example.com' },
-      tags: ['company-store-lead', 'industry-trades'],
-    },
-    {
-      name: 'quote-request',
-      handler: quoteRequest,
-      body: { name: 'Ava Lee', company: 'Acme', email: 'lead@example.com', qty: 24, productName: 'Work Shirt', productSpc: 'SPC-1' },
-      tags: ['contact-quote-request'],
     },
     {
       name: 'convert-request',
@@ -168,11 +147,8 @@ test('convert request reports failure when GHL opportunity creation fails', { co
 
 test('all lead endpoints fail visibly when required routing tags are not saved', { concurrency: false }, async () => {
   const cases = [
-    [contact, { email: 'lead@example.com' }],
     [demoOptin, { company: 'Acme', contact: 'Ava Lee', email: 'lead@example.com', trade: 'Electrical' }],
     [eventOptin, { firstName: 'Ava', lastName: 'Lee', email: 'lead@example.com', business: 'Acme', eventTag: 'event-golf-tournament' }],
-    [lpOptin, { vertical: 'trades', email: 'lead@example.com' }],
-    [quoteRequest, { name: 'Ava Lee', company: 'Acme', email: 'lead@example.com', qty: 24, productName: 'Work Shirt', productSpc: 'SPC-1' }],
     [convertRequest, { company: 'Acme', contact: 'Ava Lee', email: 'lead@example.com' }],
   ]
 
@@ -197,11 +173,8 @@ test('all lead endpoints fail visibly when required routing tags are not saved',
 
 test('consent-bearing endpoints persist the audit note before applying routing tags', { concurrency: false }, async () => {
   const cases = [
-    [contact, { email: 'lead@example.com', phone: '7025550100', smsTransactionalConsent: 'yes' }],
     [demoOptin, { company: 'Acme', contact: 'Ava Lee', email: 'lead@example.com', phone: '7025550100', trade: 'Electrical', smsMarketingConsent: 'yes' }],
     [eventOptin, { firstName: 'Ava', lastName: 'Lee', email: 'lead@example.com', phone: '7025550100', business: 'Acme', eventTag: 'event-golf-tournament', smsTransactionalConsent: 'yes' }],
-    [lpOptin, { vertical: 'trades', email: 'lead@example.com', phone: '7025550100', smsMarketingConsent: 'yes' }],
-    [quoteRequest, { name: 'Ava Lee', company: 'Acme', email: 'lead@example.com', phone: '7025550100', qty: 24, productName: 'Work Shirt', productSpc: 'SPC-1', smsTransactionalConsent: 'yes' }],
   ]
 
   for (const [handler, payload] of cases) {
@@ -221,11 +194,8 @@ test('consent-bearing endpoints persist the audit note before applying routing t
 
 test('consent-bearing endpoints do not apply routing tags when the audit note fails', { concurrency: false }, async () => {
   const cases = [
-    [contact, { email: 'lead@example.com', phone: '7025550100', smsTransactionalConsent: 'yes' }],
     [demoOptin, { company: 'Acme', contact: 'Ava Lee', email: 'lead@example.com', phone: '7025550100', smsTransactionalConsent: 'yes', trade: 'Electrical' }],
     [eventOptin, { firstName: 'Ava', lastName: 'Lee', email: 'lead@example.com', phone: '7025550100', smsTransactionalConsent: 'yes', business: 'Acme', eventTag: 'event-golf-tournament' }],
-    [lpOptin, { vertical: 'trades', email: 'lead@example.com', phone: '7025550100', smsTransactionalConsent: 'yes' }],
-    [quoteRequest, { name: 'Ava Lee', company: 'Acme', email: 'lead@example.com', phone: '7025550100', smsTransactionalConsent: 'yes', qty: 24, productName: 'Work Shirt', productSpc: 'SPC-1' }],
   ]
 
   const originalConsoleError = console.error
@@ -247,21 +217,6 @@ test('consent-bearing endpoints do not apply routing tags when the audit note fa
   }
 })
 
-test('quote upsert preserves an existing phone when the optional phone field is blank', { concurrency: false }, async () => {
-  const mock = installFetchMock()
-  try {
-    const result = await invoke(quoteRequest, {
-      name: 'Ava Lee', company: 'Acme', email: 'lead@example.com', phone: '',
-      qty: 24, productName: 'Work Shirt', productSpc: 'SPC-1',
-    })
-    assert.equal(result.status, 200)
-    const upsert = mock.calls.find((call) => call.url.endsWith('/contacts/upsert'))
-    assert.equal(Object.hasOwn(upsert.body, 'phone'), false)
-  } finally {
-    mock.restore()
-  }
-})
-
 test('site URL normalization strips query data and rejects external origins', () => {
   assert.equal(
     normalizeSiteUrl('https://www.bighornthreads.com/get-a-quote/?email=private@example.com#form'),
@@ -272,11 +227,8 @@ test('site URL normalization strips query data and rejects external origins', ()
 
 test('SMS consent is rejected without a submitted phone number', { concurrency: false }, async () => {
   const cases = [
-    [contact, { email: 'lead@example.com', smsTransactionalConsent: 'yes' }],
     [demoOptin, { company: 'Acme', contact: 'Ava Lee', email: 'lead@example.com', trade: 'Electrical', smsMarketingConsent: 'yes' }],
     [eventOptin, { firstName: 'Ava', lastName: 'Lee', email: 'lead@example.com', business: 'Acme', eventTag: 'event-golf-tournament', smsTransactionalConsent: 'yes' }],
-    [lpOptin, { vertical: 'trades', email: 'lead@example.com', smsMarketingConsent: 'yes' }],
-    [quoteRequest, { name: 'Ava Lee', company: 'Acme', email: 'lead@example.com', qty: 24, productName: 'Work Shirt', productSpc: 'SPC-1', smsTransactionalConsent: 'yes' }],
   ]
 
   for (const [handler, payload] of cases) {
@@ -292,28 +244,11 @@ test('SMS consent is rejected without a submitted phone number', { concurrency: 
   }
 })
 
-test('oversized fields are rejected before bot verification or GHL calls', { concurrency: false }, async () => {
-  const mock = installFetchMock()
-  try {
-    const result = await invoke(contact, {
-      email: 'lead@example.com',
-      message: 'x'.repeat(5_001),
-    })
-    assert.equal(result.status, 400)
-    assert.equal(mock.calls.length, 0)
-  } finally {
-    mock.restore()
-  }
-})
-
 test('honeypots retain silent-success behavior without external calls', { concurrency: false }, async () => {
   const cases = [
-    [contact, { bh_hp_field: 'bot' }],
     [convertRequest, { bh_hp_field: 'bot' }],
     [demoOptin, { bh_hp_field: 'bot' }],
     [eventOptin, { bh_hp_field: 'bot' }],
-    [lpOptin, { bh_hp_field: 'bot' }],
-    [quoteRequest, { website: 'bot' }],
   ]
 
   for (const [handler, payload] of cases) {
@@ -326,28 +261,6 @@ test('honeypots retain silent-success behavior without external calls', { concur
     } finally {
       mock.restore()
     }
-  }
-})
-
-test('form answers land in GHL fields, source is derived, and no note is written without SMS consent', { concurrency: false }, async () => {
-  const mock = installFetchMock()
-  try {
-    const result = await invoke(contact, {
-      email: 'lead@example.com', name: 'Ava Lee', quantity: '50', product: 'Hoodies', message: 'Need by May',
-      referrer: 'www.google.com', landing: '/custom-hoodies/',
-    })
-    assert.equal(result.status, 200)
-    const upsert = mock.calls.find((call) => call.url.endsWith('/contacts/upsert')).body
-    const field = (id) => upsert.customFields.find((f) => f.id === id)?.field_value
-    assert.equal(upsert.source, 'Website')
-    assert.equal(field('AuP8x0F7NvKOzWX0xxRh'), '50')
-    assert.equal(field('sjfsg4TTMK4zutyPULCE'), 'Hoodies')
-    assert.equal(field('BPFPC44V1QiiHdrTKpUN'), 'Need by May')
-    assert.equal(field('1x3FBbe1ETiX3b3aQ9OL'), 'google / organic')
-    assert.equal(field('hGMW3LfcGIAXOZL2bRim'), '/custom-hoodies/')
-    assert.equal(mock.calls.some((call) => call.url.endsWith('/notes')), false)
-  } finally {
-    mock.restore()
   }
 })
 

@@ -1,10 +1,9 @@
 ---
 import LandingLayout from '@/layouts/LandingLayout.astro'
-import SmsConsentFields from '@/components/SmsConsentFields.astro'
-import { ART_FILE_TYPES, artServices } from '@/data/artServices.js'
+import GhlForm from '@/components/GhlForm.astro'
+import { artServices } from '@/data/artServices.js'
 
 const services = Object.entries(artServices)
-const accept = ART_FILE_TYPES.map((ext) => `.${ext}`).join(',')
 const faqs = [
   { q: 'What is embroidery digitizing?', a: 'Embroidery digitizing turns a logo into a stitch file that tells an embroidery machine where every stitch goes, in what order, and in which thread color. A logo image cannot be stitched until it is digitized.' },
   { q: 'How much does embroidery digitizing cost?', a: 'Left chest or cap digitizing is $49 and a jacket back is $99. Logo to vector is $49, a detailed logo or mascot is $89, and the vector plus digitizing bundle is $79. We confirm the price before any work starts.' },
@@ -26,8 +25,6 @@ const serviceSchema = {
   url: 'https://bighornthreads.com/offers/vector-digitizing/',
   offers: services.map(([, s]) => ({ '@type': 'Offer', name: s.label, price: s.price, priceCurrency: 'USD' })),
 }
-const inputCls = 'w-full rounded border border-hairline bg-panel px-4 py-2.5 text-base text-charcoal placeholder:text-ash focus:border-gold-500 focus:outline-none focus:ring-2 focus:ring-gold-500/25'
-const labelCls = 'mb-1 block font-mono text-[11px] font-bold uppercase tracking-[0.15em] text-gold-700'
 ---
 
 <LandingLayout
@@ -72,36 +69,8 @@ const labelCls = 'mb-1 block font-mono text-[11px] font-bold uppercase tracking-
       <h2 id="form-heading" class="mb-2 font-heading text-2xl font-extrabold uppercase tracking-tight">Send your artwork</h2>
       <p class="mb-6 text-sm text-ash">Pick a service, attach your file and tell us what you need.</p>
 
-      <form id="art-form" class="space-y-4" enctype="multipart/form-data" novalidate>
-        <input type="text" name="bh_hp_field" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
-        <div>
-          <label for="art-service" class={labelCls}>Service *</label>
-          <select id="art-service" name="service" required class={inputCls}>
-            <option value="">Choose one</option>
-            {services.map(([id, s]) => <option value={id}>{s.label} (${s.price})</option>)}
-          </select>
-        </div>
-        <div>
-          <label for="art-file" class={labelCls}>Logo or design file * (10 MB max)</label>
-          <input id="art-file" name="artwork" type="file" required accept={accept} class={inputCls} />
-        </div>
-        <div class="grid gap-4 sm:grid-cols-2">
-          <div><label for="art-contact" class={labelCls}>First name</label><input id="art-contact" name="contact" type="text" autocomplete="given-name" maxlength="80" class={inputCls} /></div>
-          <div><label for="art-phone" class={labelCls}>Mobile phone</label><input id="art-phone" name="phone" type="tel" autocomplete="tel" maxlength="20" class={inputCls} /></div>
-        </div>
-        <div><label for="art-email" class={labelCls}>Email *</label><input id="art-email" name="email" type="email" required autocomplete="email" maxlength="120" class={inputCls} /></div>
-        <div><label for="art-details" class={labelCls}>What do you need?</label><textarea id="art-details" name="details" maxlength="1000" class={inputCls + ' min-h-[104px]'} placeholder="Colors, size, what it's going on, deadline."></textarea></div>
-        <SmsConsentFields tone="compact" />
-        <div class="cf-turnstile" data-sitekey="0x4AAAAAADW_K97ZyhlAHC4I" data-theme="light"></div>
-        <button type="submit" id="art-submit" class="btn-primary mt-2 w-full justify-center text-base disabled:opacity-60">Send my artwork →</button>
-        <p id="art-error" class="hidden text-sm text-red-700" role="alert"></p>
-        <p class="text-center font-mono text-[10px] uppercase tracking-[0.15em] text-ash">Request only · No payment taken</p>
-      </form>
-
-      <div id="art-success" class="hidden border border-gold-500 bg-panel p-6 text-center" role="status" tabindex="-1">
-        <h3 class="font-heading text-xl font-extrabold uppercase">Your artwork is in.</h3>
-        <p class="mt-2 text-sm text-ash">We'll review it and reply with your price and timing. No payment has been taken.</p>
-      </div>
+      <GhlForm formId="eiQU4ttUWCHDc2Fzrk62" name="Website - Vector & Digitizing Request" height={1060} thanksKey="art" leadName="art_request" />
+      <p class="mt-4 text-center font-mono text-[10px] uppercase tracking-[0.15em] text-ash">Request only · No payment taken</p>
     </section>
   </div>
 
@@ -115,32 +84,3 @@ const labelCls = 'mb-1 block font-mono text-[11px] font-bold uppercase tracking-
   </section>
 </LandingLayout>
 
-<script>
-  const form = document.getElementById('art-form') as HTMLFormElement | null
-  const button = document.getElementById('art-submit') as HTMLButtonElement | null
-  const errorBox = document.getElementById('art-error')
-  const success = document.getElementById('art-success')
-
-  form?.addEventListener('submit', async (event) => {
-    event.preventDefault()
-    if (!form.checkValidity()) { form.reportValidity(); return }
-    if (button) { button.disabled = true; button.textContent = 'Uploading…' }
-    errorBox?.classList.add('hidden')
-    try {
-      // The formdata listener in TrackingHead adds the lead source fields.
-      const body = new FormData(form)
-      body.set('sourceUrl', `${location.origin}${location.pathname}`)
-      const res = await fetch('/api/art-request', { method: 'POST', body, signal: AbortSignal.timeout(90000) })
-      const data = await res.json().catch(() => ({}))
-      if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`)
-      if (!data.spam) (window as any).bighornTracking?.trackLead?.('art_request')
-      form.classList.add('hidden')
-      success?.classList.remove('hidden')
-      success?.focus()
-    } catch (err) {
-      ;(window as any).turnstile?.reset?.()
-      if (errorBox) { errorBox.textContent = `${(err as Error).message} You can also call 702.904.8923.`; errorBox.classList.remove('hidden') }
-      if (button) { button.disabled = false; button.textContent = 'Try again →' }
-    }
-  })
-</script>

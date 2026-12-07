@@ -1,0 +1,62 @@
+---
+// Where every native GoHighLevel website form redirects after a submission:
+// /thank-you/?form=contact|quote|product|art. Fires the GA4 generate_lead and
+// Meta Lead events once per submission, with the same lead names the old
+// in-page forms used.
+import BaseLayout from '@/layouts/BaseLayout.astro'
+
+const title = 'Thanks — Request Received | Bighorn Threads'
+const description = 'Your request reached Bighorn Threads. A real person will follow up shortly.'
+---
+
+<BaseLayout title={title} description={description} noindex>
+  <section class="bg-concrete py-20 sm:py-28">
+    <div class="mx-auto max-w-2xl px-4 text-center sm:px-6">
+      <div class="mx-auto mb-7 flex h-16 w-16 items-center justify-center bg-gold-500 text-charcoal" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+      <p class="font-mono text-xs uppercase tracking-[0.2em] text-gold-700">Request received</p>
+      <h1 id="thanks-heading" class="mt-3 font-heading text-4xl font-extrabold uppercase tracking-tight text-charcoal sm:text-5xl">Got it. We’re on it.</h1>
+      <p id="thanks-body" class="mt-5 text-lg text-ash">
+        A real person at Bighorn Threads will follow up shortly with next steps. Nothing is produced or charged until you approve it.
+      </p>
+      <p class="mt-4 text-base text-ash">
+        Need us sooner? Call or text <a href="tel:+17029048923" class="text-gold-700 underline underline-offset-2 hover:text-gold-600">702.904.8923</a>.
+      </p>
+      <div class="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <a href="/catalog/" class="btn-primary text-base">Browse the catalog</a>
+        <a href="/" class="btn-secondary text-base">Back to home</a>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    ;(function () {
+      var url = new URL(window.location.href)
+      var form = url.searchParams.get('form')
+      if (!form) return
+      var COPY = {
+        art: 'Your artwork is in. We’ll review it and reply with your price and timing. No payment has been taken.',
+      }
+      var body = document.getElementById('thanks-body')
+      if (COPY[form] && body) body.textContent = COPY[form]
+
+      var NAMES = { contact: 'contact_message', quote: 'contact_quote', product: 'quote_modal', art: 'art_request' }
+      var name = NAMES[form] || 'website_form'
+      try {
+        var saved = JSON.parse(sessionStorage.getItem('bighorn_lead_form') || 'null')
+        if (saved && saved.form === form && saved.name) name = saved.name
+        sessionStorage.removeItem('bighorn_lead_form')
+      } catch (_) {}
+
+      // Fire once: drop ?form= so a reload or back-navigation does not count the lead again.
+      url.searchParams.delete('form')
+      try { history.replaceState(null, '', url.pathname + url.search + url.hash) } catch (_) {}
+      window.bighornTracking && window.bighornTracking.trackLead
+        ? window.bighornTracking.trackLead(name)
+        : (window.gtag && window.gtag('event', 'generate_lead', { form: name }))
+    })()
+  </script>
+</BaseLayout>

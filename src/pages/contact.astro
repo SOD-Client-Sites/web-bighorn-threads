@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro'
-import SmsConsentFields from '@/components/SmsConsentFields.astro'
+import GhlForm from '@/components/GhlForm.astro'
 
 const title = 'Contact Bighorn Threads | Las Vegas Based, Ships Nationwide'
 const description =
@@ -37,8 +37,6 @@ const contactSchema = {
   },
 }
 
-const inputClass =
-  'mt-2 block w-full min-h-[44px] rounded border border-hairline bg-panel px-4 py-3 text-charcoal placeholder-ash transition-colors focus:border-gold-500 focus:outline-none focus:ring-2 focus:ring-gold-500/25'
 ---
 
 <BaseLayout title={title} description={description}>
@@ -58,48 +56,13 @@ const inputClass =
       <div class="grid gap-8 lg:grid-cols-5 lg:gap-10">
         <!-- BASIC CONTACT FORM -->
         <div class="lg:col-span-3">
-          <form id="contactForm" action="/api/contact" method="POST" class="relative border border-hairline bg-paper p-6 sm:p-8 lg:p-10" novalidate>
-            <div class="absolute -left-[9999px]" aria-hidden="true">
-              <label for="bh_hp_field">Leave blank</label>
-              <input type="text" name="bh_hp_field" id="bh_hp_field" tabindex="-1" autocomplete="off" />
-            </div>
-
+          <div class="relative border border-hairline bg-paper p-6 sm:p-8 lg:p-10">
             <p class="mb-6 font-mono text-xs uppercase tracking-[0.16em] text-gold-700">Send a Message</p>
-
-            <div class="grid gap-6 sm:grid-cols-2">
-              <div>
-                <label for="name" class="block text-sm font-semibold text-charcoal">Name <span class="text-gold-600">*</span></label>
-                <input type="text" name="name" id="name" required autocomplete="name" class={inputClass} placeholder="Jordan Reyes" />
-              </div>
-              <div>
-                <label for="email" class="block text-sm font-semibold text-charcoal">Email <span class="text-gold-600">*</span></label>
-                <input type="email" name="email" id="email" required autocomplete="email" class={inputClass} placeholder="jordan@reyesgrading.com" />
-              </div>
-              <div class="sm:col-span-2">
-                <label for="phone" class="block text-sm font-semibold text-charcoal">Phone</label>
-                <input type="tel" name="phone" id="phone" autocomplete="tel" class={inputClass} placeholder="(702) 555-0187" />
-              </div>
-              <div class="sm:col-span-2">
-                <label for="message" class="block text-sm font-semibold text-charcoal">Message</label>
-                <textarea name="message" id="message" rows="4" class={inputClass} placeholder="What can we help you with?"></textarea>
-              </div>
-            </div>
-
-            <SmsConsentFields />
-
-            <div class="cf-turnstile mt-8" data-sitekey="0x4AAAAAADW_K97ZyhlAHC4I" data-theme="light"></div>
-
-            <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <p class="text-sm text-ash">We read every message and reply by phone or email.</p>
-              <button type="submit" class="btn-primary justify-center text-base disabled:opacity-60">Send Message</button>
-            </div>
-
+            <GhlForm formId="CZ9fdpXS473ezWv6gZPo" name="Website - Contact" height={830} thanksKey="contact" leadName="contact_message" />
             <p class="mt-5 text-sm text-ash">
-              Ready to price a job? <a href="/get-a-quote/" class="text-gold-700 underline underline-offset-2 hover:text-gold-600">Get a quote</a> instead.
+              We read every message and reply by phone or email. Ready to price a job? <a href="/get-a-quote/" class="text-gold-700 underline underline-offset-2 hover:text-gold-600">Get a quote</a> instead.
             </p>
-
-            <div id="formStatus" role="status" aria-live="polite" aria-atomic="true" class="mt-6 text-sm"></div>
-          </form>
+          </div>
         </div>
 
         <!-- CONTACT INFO -->
@@ -155,73 +118,4 @@ const inputClass =
 
   <script type="application/ld+json" set:html={JSON.stringify(contactSchema)} />
 
-  <script is:inline>
-    (function () {
-      const form = document.getElementById('contactForm')
-      const status = document.getElementById('formStatus')
-      if (!form || !status) return
-
-      const setStatus = (msg, tone) => {
-        status.textContent = msg
-        status.className =
-          'mt-6 text-sm ' +
-          (tone === 'error' ? 'text-red-600' : tone === 'success' ? 'text-gold-700' : 'text-ash')
-      }
-
-      form.addEventListener('submit', async (e) => {
-        e.preventDefault()
-
-        const hp = form.querySelector('input[name="bh_hp_field"]')
-        if (hp && hp.value) {
-          setStatus('Thanks. We got it.', 'success')
-          form.reset()
-          return
-        }
-
-        const required = ['name', 'email']
-        for (const field of required) {
-          const el = form.elements.namedItem(field)
-          if (!el || !el.value.trim()) {
-            setStatus('Please fill in your name and email so we can reply.', 'error')
-            if (el && typeof el.focus === 'function') el.focus()
-            return
-          }
-        }
-
-        const email = form.elements.namedItem('email')
-        if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
-          setStatus('That email does not look right, mind double-checking?', 'error')
-          email.focus()
-          return
-        }
-
-        setStatus('Sending your message.', 'info')
-        const submitBtn = form.querySelector('button[type="submit"]')
-        if (submitBtn) submitBtn.disabled = true
-        const tracker = Reflect.get(window, 'bighornTracking')
-
-        try {
-          const fd = new FormData(form)
-          fd.append('consentUrl', `${window.location.origin}${window.location.pathname}`)
-          const res = await fetch(form.action, {
-            method: 'POST',
-            headers: { Accept: 'application/json' },
-            body: fd,
-          })
-          if (res.ok) {
-            tracker?.trackLead?.('contact_message')
-            setStatus('Got it. We will get back to you soon.', 'success')
-            form.reset()
-          } else {
-            throw new Error('Request failed')
-          }
-        } catch (err) {
-          Reflect.get(window, 'turnstile')?.reset?.()
-          setStatus('Something broke on our end. Call us at 702.904.8923 or email info@bighornthreads.com and we will handle it.', 'error')
-        } finally {
-          if (submitBtn) submitBtn.disabled = false
-        }
-      })
-    })()
-  </script>
 </BaseLayout>

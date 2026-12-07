@@ -18,6 +18,7 @@ export default defineConfig({
         '/get-started/',
         '/product/',
         '/win/',
+        '/thank-you/',
         '/404/',
         '/offers/safety-hoodie/',
         '/offers/embroidered-polos/',
