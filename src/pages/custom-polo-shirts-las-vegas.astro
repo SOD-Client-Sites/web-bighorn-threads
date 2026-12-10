@@ -34,6 +34,20 @@ const placements = [
  { name: 'Back yoke', detail: 'For larger logos on heavier polos. Common on jacket programs that match the polo line.' },
 ]
 
+const fabrics = [
+ { fabric: 'Cotton or cotton pique', fits: 'Office, front desk, and client-facing staff who want a traditional feel', check: 'Cotton can shrink and fade, so check the collar after a few washes.' },
+ { fabric: 'Polyester performance knit', fits: 'Outdoor techs, golf and event staff, and anyone working a Las Vegas summer', check: 'Light knits can pucker under a dense logo, so keep the stitch count down.' },
+ { fabric: 'Cotton-poly blend', fits: 'Mixed teams and polos that get washed often', check: 'Navy from one brand rarely matches navy from another, so order the whole team in one style.' },
+ { fabric: 'Snag-resistant knit', fits: 'Crews and hospitality staff around rough surfaces and equipment', check: 'A smooth face shows every stitch, so the logo digitizing has to be clean.' },
+]
+
+const methodCompare = [
+ { point: 'Best logo', emb: 'Small chest logos and names', print: 'Large or multi-color art, back prints' },
+ { point: 'Look', emb: 'Raised thread, a finished uniform look', print: 'Flat ink, bold color' },
+ { point: 'Fabric', emb: 'Pique, blends, and heavier knits', print: 'Smooth fabrics; check thin performance knits first' },
+ { point: 'Quantity', emb: 'Works for small and large orders', print: 'Usually priced better on larger runs of one design' },
+]
+
 const faqs = [
  { q: 'Should custom polo shirts be embroidered or screen printed?', a: 'Embroidery is the usual choice on polos. Screen printing can work for large art or big runs. We recommend a method for your logo, and you see a proof before anything gets made.' },
  { q: 'How much does it cost to embroider a polo shirt?', a: 'Cost depends on the blank, decoration method, logo size, and order quantity. See our embroidery cost breakdown for the factors that drive price, or send your logo and quantity for a quote.', html: 'Cost depends on the blank, decoration method, logo size, and order quantity. See our <a href="/blog/how-much-to-embroider-a-polo/" class="text-gold-700 underline decoration-gold-500/40 underline-offset-4 hover:decoration-gold-500">embroidery cost breakdown</a> for the factors that drive price, or send your logo and quantity for a quote.' },
@@ -46,6 +60,9 @@ const faqs = [
   { q: 'Can you set up a company store for our polos?', a: 'Yes. We set up a private store with your approved polos and logo, so your people can order their own sizes. Ask about spending limits per employee, and your proposal will say what your store can do.' },
  { q: 'Can you screen print polo shirts instead of embroidering them?', a: 'Yes. Screen printing suits larger or multi-color artwork and higher quantities, while embroidery suits small chest logos and a more finished look on knit polos. We recommend a method based on your artwork, fabric, and quantity, and you approve a proof before production. See our screen printing service in Las Vegas for the full process.', html: 'Yes. Screen printing suits larger or multi-color artwork and higher quantities, while embroidery suits small chest logos and a more finished look on knit polos. We recommend a method based on your artwork, fabric, and quantity, and you approve a proof before production. See our <a href="/services/screen-printing-las-vegas/" class="text-gold-700 underline decoration-gold-500/40 underline-offset-4 hover:decoration-gold-500">screen printing service in Las Vegas</a> for the full process.' },
  { q: 'What is the difference between work polos and uniform polos?', a: 'Work polos are chosen for durability and comfort on active or outdoor roles, often in performance fabrics. Uniform polos prioritize a consistent look across a team, usually with matching colors, logo placement, and optional employee names. Some teams run both: a work polo for the field and a uniform polo for customer-facing staff.' },
+ { q: 'Can you match polos we ordered before?', a: 'Yes. Tell us the style, color, and logo placement you used, or send a photo of the polo. We check that the style is still available before you reorder, and the proof confirms the match.' },
+ { q: 'What logo file do I need for embroidered polos?', a: 'A vector file (AI, EPS, SVG, or PDF) is best. A high-resolution image works too. The logo is digitized into a stitch file before production, and you see the result on the proof. See our vector logo file guide.', html: 'A vector file (AI, EPS, SVG, or PDF) is best. A high-resolution image works too. The logo is digitized into a stitch file before production, and you see the result on the proof. See our <a href="/blog/vector-logo-file-setup-for-embroidery/" class="text-gold-700 underline decoration-gold-500/40 underline-offset-4 hover:decoration-gold-500">vector logo file guide</a>.' },
+ { q: 'Can different roles wear different polo colors?', a: 'Yes. Many teams keep one logo and give leads, apprentices, or managers a different polo color or a sleeve mark. Check your policy and any labor agreement first. Our guide to apprentice and journeyman uniforms covers the options.', html: 'Yes. Many teams keep one logo and give leads, apprentices, or managers a different polo color or a sleeve mark. Check your policy and any labor agreement first. Our guide to <a href="/blog/apprentice-journeyman-uniforms-differentiation/" class="text-gold-700 underline decoration-gold-500/40 underline-offset-4 hover:decoration-gold-500">apprentice and journeyman uniforms</a> covers the options.' },
  { q: 'Where can I get custom polo shirts in Las Vegas?', a: 'Bighorn Threads is a Las Vegas-based supplier of custom logo polos for staff and work crews. We arrange embroidered or screen printed polos from brands like Port Authority, Carhartt and Nike through our production partners, serve Henderson, Summerlin and North Las Vegas, and ship nationwide.' },
 ]
 
@@ -62,7 +79,7 @@ const serviceSchema = {
  '@context': 'https://schema.org',
  '@type': 'Service',
  datePublished: '2026-07-08',
- dateModified: '2026-11-11',
+ dateModified: '2026-12-10',
  name: 'Custom Embroidered Polo Shirts in Las Vegas',
  serviceType: 'Embroidered company polo shirts for service trades and customer-facing staff',
  provider: { '@id': 'https://bighornthreads.com/#organization' },
@@ -81,7 +98,7 @@ const speakableSchema = {
  '@type': 'WebPage',
  url: page.url,
  datePublished: '2026-07-08',
- dateModified: '2026-11-11',
+ dateModified: '2026-12-10',
  speakable: {
  '@type': 'SpeakableSpecification',
  cssSelector: ['h1','.speakable-answer'],
@@ -204,6 +221,67 @@ const speakableSchema = {
  </div>
  </section>
 
+ <!-- Fabric -->
+ <section class="border-y border-hairline bg-paper py-20 sm:py-24">
+ <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+ <div class="mb-10 max-w-2xl">
+ <p class="kicker mb-3">Polo Fabric</p>
+ <h2 class="font-heading text-3xl font-extrabold uppercase tracking-tight sm:text-4xl">Pick the fabric for the job and the heat.</h2>
+ <p class="mt-4 text-lg leading-relaxed text-ash">Wear one through a real shift before you order forty. Fabric weight varies a lot between polos with the same label.</p>
+ </div>
+ <div class="overflow-hidden border border-hairline bg-panel">
+ <table class="w-full">
+ <thead class="bg-concrete">
+ <tr class="border-b border-hairline">
+ <th class="px-6 py-4 text-left font-mono text-xs font-bold uppercase tracking-wider text-gold-600">Fabric</th>
+ <th class="px-6 py-4 text-left font-mono text-xs font-bold uppercase tracking-wider text-gold-600">Often chosen for</th>
+ <th class="hidden px-6 py-4 text-left font-mono text-xs font-bold uppercase tracking-wider text-gold-600 lg:table-cell">Worth checking</th>
+ </tr>
+ </thead>
+ <tbody class="divide-y divide-hairline">
+ {fabrics.map((r) => (
+ <tr>
+ <td class="px-6 py-5 align-top font-mono text-sm font-bold text-gold-700">{r.fabric}</td>
+ <td class="px-6 py-5 align-top text-sm leading-relaxed text-charcoal">{r.fits}<span class="mt-1 block text-ash lg:hidden">{r.check}</span></td>
+ <td class="hidden px-6 py-5 align-top text-sm text-ash lg:table-cell">{r.check}</td>
+ </tr>
+ ))}
+ </tbody>
+ </table>
+ </div>
+ </div>
+ </section>
+
+ <!-- Embroidered vs printed -->
+ <section class="bg-concrete py-20 sm:py-24">
+ <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+ <p class="kicker mb-3">Embroidered or Screen Printed</p>
+ <h2 class="mb-5 font-heading text-2xl font-extrabold uppercase tracking-tight text-charcoal sm:text-3xl">Embroidered polos vs screen printed polos</h2>
+ <p class="mb-8 text-lg leading-relaxed text-charcoal">Most uniform polos are embroidered, because a stitched chest logo looks like a uniform and holds up to washing. Screen printing earns its place on polos with a large or multi-color logo, or a big run of one design. Some programs use both: embroidered polos for staff and printed tees for events.</p>
+ <div class="overflow-hidden border border-hairline bg-panel">
+ <table class="w-full">
+ <thead class="bg-paper">
+ <tr class="border-b border-hairline">
+ <th class="px-4 py-4 text-left font-mono text-xs font-bold uppercase tracking-wider text-gold-600 sm:px-6"></th>
+ <th class="px-4 py-4 text-left font-mono text-xs font-bold uppercase tracking-wider text-gold-600 sm:px-6">Embroidered</th>
+ <th class="px-4 py-4 text-left font-mono text-xs font-bold uppercase tracking-wider text-gold-600 sm:px-6">Screen printed</th>
+ </tr>
+ </thead>
+ <tbody class="divide-y divide-hairline">
+ {methodCompare.map((r) => (
+ <tr>
+ <td class="px-4 py-5 align-top font-mono text-sm font-bold text-gold-700 sm:px-6">{r.point}</td>
+ <td class="px-4 py-5 align-top text-sm leading-relaxed text-ash sm:px-6">{r.emb}</td>
+ <td class="px-4 py-5 align-top text-sm leading-relaxed text-ash sm:px-6">{r.print}</td>
+ </tr>
+ ))}
+ </tbody>
+ </table>
+ </div>
+ <p class="mt-6 text-base leading-relaxed text-ash">For the full comparison, read <a href="/screen-printing-vs-embroidery-construction-las-vegas/" class="text-gold-700 underline decoration-gold-500/40 underline-offset-4 hover:decoration-gold-500">embroidery vs screen printing for workwear</a>, or see our <a href="/services/embroidery-las-vegas/" class="text-gold-700 underline decoration-gold-500/40 underline-offset-4 hover:decoration-gold-500">embroidery</a> and <a href="/services/screen-printing-las-vegas/" class="text-gold-700 underline decoration-gold-500/40 underline-offset-4 hover:decoration-gold-500">screen printing</a> services. Polos for a whole team? See <a href="/custom-uniforms-las-vegas/" class="text-gold-700 underline decoration-gold-500/40 underline-offset-4 hover:decoration-gold-500">custom uniforms in Las Vegas</a>.</p>
+ </div>
+ </section>
+
  <!-- Deep dive -->
  <ProofStrip tone="paper" />
 
@@ -219,7 +297,7 @@ const speakableSchema = {
  Polos work for service technicians, account managers, sales reps, <a href="/casino-hospitality-uniforms-las-vegas/" class="text-gold-700 underline decoration-gold-500/40 underline-offset-4 hover:decoration-gold-500">casino floor and hospitality staff</a>, and other customer-facing roles across the valley, from <a href="/service-areas/henderson-nv/" class="text-gold-700 underline decoration-gold-500/40 underline-offset-4 hover:decoration-gold-500">Henderson</a> and <a href="/service-areas/summerlin/" class="text-gold-700 underline decoration-gold-500/40 underline-offset-4 hover:decoration-gold-500">Summerlin</a> to <a href="/service-areas/north-las-vegas/" class="text-gold-700 underline decoration-gold-500/40 underline-offset-4 hover:decoration-gold-500">North Las Vegas</a>. Embroidery gives a clean chest logo. Other methods can fit better depending on the fabric, artwork, quantity, and budget.
  </p>
  <p>
-          Let the work setting guide the choice. Compare cotton-poly and performance polos for indoor and outdoor roles.
+          Let the work setting guide the choice. A dispatcher in an air-conditioned office and a tech walking a roof in July need different fabric, even with the same logo. The fabric table above is the place to start, and the same logo can go on both styles.
  </p>
  <p>
           Names help customers know who they're talking to. The usual layout is the logo on the left chest and the name on the right.

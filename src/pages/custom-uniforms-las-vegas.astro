@@ -27,6 +27,20 @@ const teams = [
  { row: 'Events and staffing', use: 'Printed tees, polos, lanyards, aprons', notes: 'Tell us the event date and we will tell you what can make it.' },
 ]
 
+const perPerson = [
+ { who: 'Five-day crew that washes once a week', sets: 'Five shirts', why: 'One clean shirt per shift. Add a spare on the truck for the call after a messy job.' },
+ { who: 'Office or front-desk team that washes midweek', sets: 'Three shirts', why: 'Two or three days between washes, so three pieces cover the week.' },
+ { who: 'Casino, hotel, and restaurant shifts', sets: 'Count shifts between washes', why: 'Shifts that run around the clock need enough sets to cover every shift until the next laundry day.' },
+ { who: 'New hires', sets: 'A starter set on day one', why: 'Decide the starter set once, so each new hire is an order, not a project.' },
+]
+
+const orderSteps = [
+ { title: 'List roles and headcount', body: 'A rough count by role is enough: field crew, service techs, front desk, managers. Add any dress-code or safety requirements.' },
+ { title: 'Pick a garment for each role', body: 'We suggest garments for each role and match the logo, thread colors, and placement across them.' },
+ { title: 'Approve the proof', body: 'The proof shows each garment, color, logo placement, and any names. Nothing is made until you approve it.' },
+ { title: 'Delivery and reorders', body: 'We ship to one address or several. A private company store can hold the approved uniforms for reorders and new hires.' },
+]
+
 const faqs = [
  { q: 'How much do custom uniforms cost in Las Vegas?', a: 'The garment, the decoration method, the number of logo placements, and quantity set the cost. A basic embroidered polo program costs less per piece than a multi-placement FR or hi-vis program. Bighorn quotes the exact garment and decoration in writing so you can compare tiers before approving.' },
  { q: 'Is it better to rent uniforms or buy them?', a: 'Rental programs from national providers bundle laundering and replacement into a weekly fee under a multi-year contract, with a limited garment catalog. Buying custom uniforms means you choose the brands and styles, own the garments, and reorder only when you need to. If your team can wash its own uniforms, price owning against your rental invoice before you renew.' },
@@ -35,6 +49,10 @@ const faqs = [
  { q: 'Can you put employee names on uniforms?', a: 'Yes. Name embroidery on the right chest is common for service technicians, dealers, and front-of-house staff. You check names, titles, and credentials on the proof first.' },
  { q: 'Can you match our property or brand colors?', a: 'Thread and ink colors are matched to your brand standard as closely as the garment and the partner thread library allow. You review the proposed match on the proof before anything is produced.' },
  { q: 'How fast can you deliver custom uniforms in Las Vegas?', a: 'It comes down to whether the garment is in stock and how much production room there is. We check both before giving you a ship date. If you have a hard date, tell us up front. See the fast turnaround page for what affects the schedule.' },
+ { q: 'How many uniforms does each employee need?', a: 'Count the shifts between washes. A five-day crew that washes once a week needs five shirts, and an office team that washes midweek can get by on three. Staff on rotating casino or restaurant shifts need enough sets to cover every shift until laundry day. Our shirts-per-crew guide works through the math.' },
+ { q: 'Who pays for work uniforms in Nevada?', a: 'Under NRS 608.165, Nevada employers must furnish any uniform that is distinctive in style, color, or material at no cost to the employee, and most required PPE is the employer\'s cost under OSHA rule 29 CFR 1910.132(h). Our guide on who pays for work uniforms and PPE in Nevada covers what each rule excludes.' },
+ { q: 'Can you ship uniforms to several locations?', a: 'Yes. We ship to one address or several, including job sites and employees\' homes. Shipping is priced in the quote.' },
+ { q: 'Do you make custom uniform polo shirts?', a: 'Yes. Embroidered polos are the most common uniform piece for service techs, office staff, and hospitality teams. See our custom polo shirts in Las Vegas page for styles, logo placements, and names.' },
  { q: 'Where can I get custom uniforms in Las Vegas?', a: 'Bighorn Threads supplies custom uniforms for Las Vegas and Henderson businesses with a contact in Las Vegas and production through our partners. Send your logo, headcount by role, and any dress-code or safety requirements for a written quote.' },
 ]
 
@@ -51,7 +69,7 @@ const serviceSchema = {
  '@context': 'https://schema.org',
  '@type': 'Service',
  datePublished: '2026-09-10',
- dateModified: '2026-09-10',
+ dateModified: '2026-12-10',
  name: 'Custom Uniforms in Las Vegas',
  serviceType: 'Custom branded work and staff uniforms for Las Vegas businesses',
  provider: { '@id': 'https://bighornthreads.com/#organization' },
@@ -71,7 +89,7 @@ const speakableSchema = {
  '@type': 'WebPage',
  url: page.url,
  datePublished: '2026-09-10',
- dateModified: '2026-09-10',
+ dateModified: '2026-12-10',
  speakable: {
  '@type': 'SpeakableSpecification',
  cssSelector: ['h1', '.speakable-answer'],
@@ -208,6 +226,56 @@ const speakableSchema = {
  A <a href="/company-stores/" class="text-gold-700 underline decoration-gold-500/40 underline-offset-4 hover:decoration-gold-500">private company store</a> keeps approved garments and your logo in one place, so outfitting a new hire does not start from scratch. Pages by department: <a href="/casino-hospitality-uniforms-las-vegas/" class="text-gold-700 underline decoration-gold-500/40 underline-offset-4 hover:decoration-gold-500">casino and hospitality uniforms</a>, <a href="/branded-apparel-construction-las-vegas/" class="text-gold-700 underline decoration-gold-500/40 underline-offset-4 hover:decoration-gold-500">construction and trade apparel</a>, <a href="/healthcare-uniforms-scrubs-las-vegas/" class="text-gold-700 underline decoration-gold-500/40 underline-offset-4 hover:decoration-gold-500">healthcare uniforms and scrubs</a>, <a href="/welder-uniforms-las-vegas/" class="text-gold-700 underline decoration-gold-500/40 underline-offset-4 hover:decoration-gold-500">welder uniforms</a>, <a href="/blog/hvac-uniforms-service-tech-apparel/" class="text-gold-700 underline decoration-gold-500/40 underline-offset-4 hover:decoration-gold-500">HVAC and service-tech apparel</a>, and <a href="/brands/red-kap-work-shirts-las-vegas/" class="text-gold-700 underline decoration-gold-500/40 underline-offset-4 hover:decoration-gold-500">custom Red Kap work shirts and industrial uniforms</a>.
  </p>
  </div>
+ </div>
+ </section>
+
+ <section class="border-y border-hairline bg-paper py-20 sm:py-24">
+ <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+ <div class="mb-10 max-w-2xl">
+ <p class="kicker mb-3">Pieces Per Person</p>
+ <h2 class="font-heading text-3xl font-extrabold uppercase tracking-tight sm:text-4xl">How many uniforms each employee needs.</h2>
+ <p class="mt-4 text-lg leading-relaxed text-ash">Most uniform budgets go wrong on quantity, not price. Count the shifts between washes, then add replacements and new hires.</p>
+ </div>
+ <div class="overflow-hidden border border-hairline bg-panel">
+ <table class="w-full">
+ <thead class="bg-concrete">
+ <tr class="border-b border-hairline">
+ <th class="px-6 py-4 text-left font-mono text-xs font-bold uppercase tracking-wider text-gold-600">Team</th>
+ <th class="px-6 py-4 text-left font-mono text-xs font-bold uppercase tracking-wider text-gold-600">Starting point</th>
+ <th class="hidden px-6 py-4 text-left font-mono text-xs font-bold uppercase tracking-wider text-gold-600 lg:table-cell">Why</th>
+ </tr>
+ </thead>
+ <tbody class="divide-y divide-hairline">
+ {perPerson.map((r) => (
+ <tr>
+ <td class="px-6 py-5 align-top font-mono text-sm font-bold text-gold-700">{r.who}</td>
+ <td class="px-6 py-5 align-top font-heading text-base font-bold text-charcoal">{r.sets}<span class="mt-1 block font-body text-sm font-normal text-ash lg:hidden">{r.why}</span></td>
+ <td class="hidden px-6 py-5 align-top text-sm text-ash lg:table-cell">{r.why}</td>
+ </tr>
+ ))}
+ </tbody>
+ </table>
+ </div>
+ <p class="mt-6 max-w-3xl text-base leading-relaxed text-ash">See <a href="/blog/how-many-shirts-per-crew-member-vegas/" class="text-gold-700 underline decoration-gold-500/40 underline-offset-4 hover:decoration-gold-500">how many shirts per crew member</a>, <a href="/uniform-program-cost-per-employee/" class="text-gold-700 underline decoration-gold-500/40 underline-offset-4 hover:decoration-gold-500">what shapes uniform cost per employee</a>, and <a href="/blog/how-to-start-a-company-uniform-program/" class="text-gold-700 underline decoration-gold-500/40 underline-offset-4 hover:decoration-gold-500">how to start a company uniform program</a>.</p>
+ </div>
+ </section>
+
+ <section class="bg-concrete py-20 sm:py-24">
+ <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+ <div class="mb-12 max-w-2xl">
+ <p class="kicker mb-3">How It Works</p>
+ <h2 class="font-heading text-3xl font-extrabold uppercase tracking-tight sm:text-4xl">How a uniform order works.</h2>
+ </div>
+ <ol class="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+ {orderSteps.map((step, i) => (
+ <li class="border-t-2 border-charcoal pt-4">
+ <span class="font-mono text-sm text-gold-700">Step {i + 1}</span>
+ <h3 class="mt-1 font-heading text-xl font-bold uppercase tracking-tight text-charcoal">{step.title}</h3>
+ <p class="mt-2 text-base leading-relaxed text-ash">{step.body}</p>
+ </li>
+ ))}
+ </ol>
+ <p class="mt-10 max-w-3xl text-base leading-relaxed text-ash">Paying for uniforms in Nevada has rules of its own. Read <a href="/blog/who-pays-for-work-uniforms-ppe-nevada/" class="text-gold-700 underline decoration-gold-500/40 underline-offset-4 hover:decoration-gold-500">who pays for work uniforms and PPE in Nevada</a> before you set an allowance.</p>
  </div>
  </section>
 
