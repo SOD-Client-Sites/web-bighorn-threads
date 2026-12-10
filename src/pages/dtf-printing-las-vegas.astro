@@ -3,9 +3,9 @@ import HeroProducts from '@/components/HeroProducts.astro'
 import BaseLayout from '@/layouts/BaseLayout.astro'
 
 const page = {
- title: 'DTF, DTG (Direct-to-Garment) & Dye Sublimation Printing in Las Vegas | Bighorn Threads',
+ title: 'DTF & DTG Shirt Printing in Las Vegas',
  description:
- 'Direct-to-film (DTF), direct-to-garment (DTG), and dye sublimation printing in Las Vegas for small runs, full-color logos, and mixed-product orders. Quoted in writing, produced through vetted partners.',
+ 'DTF and DTG printing in Las Vegas for small runs, full-color logos and mixed tees, hoodies and hats. You approve a proof, and the quote lists the price.',
  url: 'https://bighornthreads.com/dtf-printing-las-vegas/',
 }
 
@@ -61,7 +61,7 @@ const faqs = [
  { q: 'What\'s the minimum DTF order?', a: 'DTF has no screens, so it handles small counts well. Your quote lists any minimum and setup charge.' },
  { q: 'Where can I get DTF printing in Las Vegas?', a: 'Bighorn Threads runs the account from Las Vegas and arranges DTF decoration. Send your artwork, product list, quantity, and needed date for review.' },
  { q: 'Do you offer DTG printing in Las Vegas?', a: 'Yes. Direct-to-garment (DTG) prints ink straight into cotton-rich tees and hoodies and suits photo-style or full-color artwork in small quantities. Bighorn quotes DTG alongside DTF so you can compare cost, feel, and durability on the exact garment.' },
- { q: 'Do you do dye sublimation printing in Las Vegas?', a: 'Yes. Dye sublimation bonds ink into white or light polyester, so it is the right method for all-over jerseys, performance polos, and event apparel that needs edge-to-edge color. Bighorn arranges sublimation and confirms garment, artwork, and timing in your quote.' },
+ { q: 'Do you do dye sublimation printing in Las Vegas?', a: 'Yes. Dye sublimation bonds ink into white or light polyester for all-over jerseys, performance polos, and event shirts. It has its own page: dye sublimation printing in Las Vegas.' },
  { q: 'What is the difference between DTF and heat-transfer vinyl?', a: 'Both are heat-applied. DTF prints a full-color design onto film that is pressed onto the garment, so it handles detailed logos and gradients. Heat-transfer vinyl is cut from solid-color sheets, so it suits names, numbers, and simple shapes rather than full-color artwork.' },
  { q: 'Do you offer heat-press transfer services in Las Vegas?', a: 'Bighorn arranges heat-applied decoration, including DTF transfers and heat-transfer vinyl for names and numbers. Send the artwork, garment, and quantity, and the quote confirms the method, minimum, and timing.' },
 ]
@@ -79,7 +79,7 @@ const serviceSchema = {
  '@context': 'https://schema.org',
  '@type': 'Service',
  name: 'DTF Printing in Las Vegas',
- serviceType: 'Direct-to-film, direct-to-garment, and dye sublimation apparel printing',
+ serviceType: 'Direct-to-film and direct-to-garment apparel printing',
  provider: { '@id': 'https://bighornthreads.com/#organization' },
  description: page.description,
  url: page.url,
@@ -116,7 +116,7 @@ const faqSchema = {
  DTF printing in Las Vegas <span class="text-gold-700">for small runs, full-color logos, and mixed orders.</span>
  </h1>
  <p class="max-w-2xl text-lg leading-relaxed text-ash sm:text-xl">
- Direct-to-film transfers handle short runs, detailed artwork, and orders that mix tees, hoodies, and workwear. We also quote DTG and dye sublimation when they fit the job better.
+ Direct-to-film transfers handle short runs, detailed artwork, and orders that mix tees, hoodies, and workwear. We also quote DTG, and <a href="/dye-sublimation-printing-las-vegas/" class="text-gold-700 underline decoration-gold-500/40 underline-offset-4 hover:decoration-gold-500">dye sublimation</a> for all-over polyester designs.
  </p>
  <div class="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
  <a href="/contact/" class="btn-primary text-base">
@@ -272,7 +272,7 @@ const faqSchema = {
  <div class="border border-hairline bg-panel p-6">
  <p class="font-mono text-xs font-bold uppercase tracking-wider text-gold-600">Sublimation · Dye sub</p>
  <h3 class="mt-3 font-heading text-xl font-bold uppercase tracking-tight text-charcoal">Edge-to-edge on polyester</h3>
- <p class="mt-3 text-base leading-relaxed text-ash">Ink bonded into light polyester for all-over jerseys, performance polos, and event apparel. Nothing to crack or peel. Best on white or light poly.</p>
+ <p class="mt-3 text-base leading-relaxed text-ash">Ink bonded into light polyester for all-over jerseys, performance polos, and event apparel. Nothing to crack or peel. Best on white or light poly. <a href="/dye-sublimation-printing-las-vegas/" class="text-gold-700 underline decoration-gold-500/40 underline-offset-4 hover:decoration-gold-500">Sublimation details</a>.</p>
  </div>
  </div>
  </div>
@@ -308,15 +308,9 @@ const faqSchema = {
  <section class="border-y border-hairline bg-paper py-20 sm:py-24">
  <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
  <p class="kicker mb-3">Dye Sublimation</p>
- <h2 class="mb-5 font-heading text-2xl font-extrabold uppercase tracking-tight text-charcoal sm:text-3xl">Dye sublimation printing in Las Vegas: what it does and when to choose it</h2>
- <p class="mb-8 text-lg leading-relaxed text-charcoal">Bighorn Threads arranges dye sublimation in Las Vegas for all-over jerseys, performance polos, and event apparel. Heat bonds the dye into white or light polyester, so color can run edge to edge with nothing on the surface to crack or peel. Sublimation cannot decorate cotton or dark fabric.</p>
- <ul class="space-y-4 text-base leading-relaxed text-ash">
- <li><strong class="text-charcoal">Best uses.</strong> All-over and edge-to-edge designs, team jerseys, performance polos, and event shirts with full-color backgrounds, where a print sitting on the surface would feel heavy.</li>
- <li><strong class="text-charcoal">Garment limits.</strong> White or light polyester only. The dye bonds to polyester fibers, not cotton, and it cannot show on a dark shirt, so those go to DTF or screen printing instead.</li>
- <li><strong class="text-charcoal">Sublimation or DTF?</strong> Choose sublimation when the design covers the whole garment and the fabric is light polyester. Choose DTF for cotton, dark colors, a logo in one spot, or an order that mixes product types.</li>
- <li><strong class="text-charcoal">What to send for a quote.</strong> Your artwork, the garment or style, the quantity, and the date you need it. The written quote confirms the method, minimum, and timing. Not sure sublimation fits? Send the design anyway and we will tell you which method suits it.</li>
- </ul>
- <p class="mt-6 text-base leading-relaxed text-ash">Our <a href="/blog/sublimation-printing-custom-apparel-guide/" class="text-gold-700 underline decoration-gold-500/40 underline-offset-4 hover:decoration-gold-500">sublimation printing guide</a> covers the process in more detail.</p>
+ <h2 class="mb-5 font-heading text-2xl font-extrabold uppercase tracking-tight text-charcoal sm:text-3xl">Need dye sublimation instead?</h2>
+ <p class="mb-6 text-lg leading-relaxed text-charcoal">Sublimation dyes the design into white or light polyester, so color can run edge to edge on jerseys, performance polos, and event shirts. It cannot decorate cotton or dark fabric, which is where DTF takes over.</p>
+ <p class="text-base leading-relaxed text-ash">See <a href="/dye-sublimation-printing-las-vegas/" class="text-gold-700 underline decoration-gold-500/40 underline-offset-4 hover:decoration-gold-500">dye sublimation printing in Las Vegas</a> for fabrics, limits, and what to send for a quote, or the <a href="/blog/sublimation-printing-custom-apparel-guide/" class="text-gold-700 underline decoration-gold-500/40 underline-offset-4 hover:decoration-gold-500">sublimation printing guide</a> for the process step by step.</p>
  </div>
  </section>
 
