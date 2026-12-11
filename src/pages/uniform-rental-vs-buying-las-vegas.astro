@@ -1,0 +1,66 @@
+---
+import AnswerPage from '@/components/AnswerPage.astro'
+
+const rows = [
+  { cells: ['Who owns the garments', 'The rental company', 'You do'] },
+  { cells: ['Laundering', 'Included on a route schedule', 'Yours: home wash, in-house laundry, or a commercial laundry'] },
+  { cells: ['Contract', 'Service agreement; check the term, renewal, and cancellation clause', 'No term. Order when you need garments.'] },
+  { cells: ['Cost model', 'Weekly fee per wearer plus any emblem, prep, or replacement charges', 'Per-garment price in writing before you approve'] },
+  { cells: ['Embroidered polos', 'Per your agreement', '$40 each, 12 minimum, logo up to 8,000 stitches'] },
+  { cells: ['Logo hoodies', 'Per your agreement', '$25 each, 24 minimum, two-color logo'] },
+  { cells: ['Work shirts, tees, hats, jackets', 'Per your agreement', 'Quoted'] },
+  { cells: ['New hires and headcount changes', 'Handled under the contract terms', 'Reorder at the quoted price'] },
+]
+
+const faqs = [
+  { q: 'Is it better to rent or buy work uniforms?', a: 'Buy when your team can wash its own uniforms and you want to own the garments with no service contract. Rent when you need industrial laundering and repairs handled on a weekly route. Compare the full rental agreement against a written purchase quote for the same garments.' },
+  { q: 'How much does it cost to buy uniforms instead of renting?', a: 'At Bighorn Threads, embroidered polos are $40 each at 12 pieces with your logo up to 8,000 stitches, and logo hoodies are $25 each at 24 pieces with a two-color logo. Work shirts, tees, hats, and jackets are quoted in writing for your garments and count.' },
+  { q: 'How does uniform rental work?', a: 'A rental company supplies garments it owns, picks up soiled uniforms on a route, launders and repairs them, and charges a recurring fee per wearer under a service agreement. Terms vary, so read the agreement for the length, renewal, and charges for lost or damaged garments.' },
+  { q: 'Who washes the uniforms if we buy them?', a: 'You do. Most teams wash their own; hotels and casinos often run in-house laundry; crews with heavy soil can use a commercial laundry. Bighorn Threads supplies uniforms and does not launder them.' },
+  { q: 'Can we switch from a rental company to owned uniforms?', a: 'Yes, once your agreement allows it. Find the renewal date and notice window in your contract first. Our rental alternatives guide walks through the switch and gives a cost worksheet.' },
+  { q: 'Do you serve businesses outside Las Vegas?', a: 'Yes. Your account is run from Las Vegas, and orders ship anywhere in the United States.' },
+  { q: 'How do I compare a rental bill with buying?', a: 'Send your current garment list, headcount by role, and the logo. We quote the same garments to own so you can compare them line by line with your rental invoice.' },
+]
+---
+
+<AnswerPage
+  title="Uniform Rental vs Buying Your Own in Las Vegas"
+  description="Rent uniforms if you need weekly laundering; buy if your crew washes its own. Owned polos are $40 each at 12, hoodies $25 at 24. Compare here."
+  url="https://bighornthreads.com/uniform-rental-vs-buying-las-vegas/"
+  crumb="Uniform Rental vs Buying"
+  kicker="Rent or Buy"
+  heading="Should a Las Vegas business rent uniforms or buy its own?"
+  answer="Buy your own uniforms when your team can wash its own clothes and you want to own the garments with no service contract. Rent when you need a weekly pickup with industrial laundering and repairs handled for you, and price the full agreement before you sign. Bighorn Threads sells uniforms you keep: embroidered polos are $40 each at 12 pieces, logo hoodies are $25 each at 24, and everything else is quoted in writing."
+  tableKicker="Side by Side"
+  tableHeading="Renting compared with buying from Bighorn Threads."
+  tableHeaders={['Question', 'Renting', 'Buying (Bighorn Threads)']}
+  rows={rows}
+  tableNote="Rental terms vary by provider and contract; read your agreement. Bighorn prices come from the current <a href='/offers/embroidered-polos/'>polo</a> and <a href='/offers/custom-hoodies/'>hoodie</a> offers."
+  sections={[
+    {
+      kicker: 'When Renting Fits',
+      heading: 'Rent when laundering is the hard part.',
+      paragraphs: [
+        'Rental makes sense for garments that come back heavily soiled every day, when the job calls for industrial laundering, or when the business has no way to wash uniforms at all. The weekly fee pays for that service.',
+        'Before you sign or renew, read the term, the automatic renewal clause, the notice window, and the charges for lost or damaged garments. Our <a href="/cintas-unifirst-aramark-alternatives-las-vegas/">Cintas, UniFirst, and Aramark alternatives</a> guide lists what to look for.',
+      ],
+    },
+    {
+      kicker: 'When Buying Fits',
+      heading: 'Buy when your crew washes its own.',
+      paragraphs: [
+        'Polos, work shirts, tees, hoodies, and hats are everyday clothes most crews wash at home. Owning them means you pick the garment and logo, order more when you hire, and pay per piece with the price in writing.',
+        'To budget an owned program, count garments per person by role. Our <a href="/uniform-program-cost-per-employee/">uniform program cost per employee</a> guide and <a href="/blog/who-pays-for-work-uniforms-ppe-nevada/">who pays for work uniforms in Nevada</a> cover the planning questions. Las Vegas buyers can see garment options on our <a href="/custom-uniforms-las-vegas/">custom uniforms page</a>.',
+      ],
+    },
+  ]}
+  faqs={faqs}
+  related={[
+    { href: '/cintas-unifirst-aramark-alternatives-las-vegas/', title: 'Rental Alternatives', desc: 'How to switch from rental, with a cost worksheet.' },
+    { href: '/embroidered-polo-shirts-minimum-order/', title: 'Polo Minimums and Pricing', desc: '12 polos at $40 each, logo up to 8,000 stitches.' },
+    { href: '/how-much-do-custom-hoodies-cost/', title: 'Custom Hoodie Cost', desc: '24 hoodies at $25 each with a two-color logo.' },
+  ]}
+  ctaHeading="Compare your rental bill with owning."
+  ctaBody="Send your garment list, headcount by role, and logo. We quote the same garments to own, in writing."
+  datePublished="2026-12-10"
+/>

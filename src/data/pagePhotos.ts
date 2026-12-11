@@ -5,6 +5,7 @@ const bySlug = Object.fromEntries(manifest.map((p) => [p.slug, p]))
 export const photo = (slug: string) => bySlug[slug]
 
 const heroes: [RegExp, string][] = [
+  [/embroidered-polo-shirts-minimum-order/, ''],
   [/company-stores/, ''],
   [/screen-print|t-shirts|team-shirts|dtf-printing/, 'screen-printing-closeup'],
   [/embroider|custom-hats|patches/, 'embroidered-caps'],
