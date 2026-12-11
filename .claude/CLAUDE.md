@@ -1,8 +1,8 @@
 # Bighorn Threads
 
-**One-line:** Visually stunning Astro website for Bighorn Threads, a VP Promos DBA targeting Las Vegas construction and trades companies with branded apparel, screen printing, embroidery, and company stores.
+**One-line:** Visually stunning Astro website for Bighorn Threads, a VP Promos DBA based in Las Vegas that sells branded apparel, screen printing, embroidery, promo products and company stores to businesses nationwide. Construction and trades is the core segment; corporate, healthcare, education, government, gaming and hospitality, and events are served too.
 
-**Target user:** Construction company owners, operations managers, and office managers in Las Vegas looking for branded workwear and promotional products.
+**Target user:** Owners, operations managers, office managers, HR and marketing leads at US businesses (any state) buying branded workwear, uniforms and promotional products. Las Vegas is the home base and one local market, not the limit.
 
 ---
 
