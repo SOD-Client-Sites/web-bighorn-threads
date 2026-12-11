@@ -1,0 +1,72 @@
+---
+import AnswerPage from '@/components/AnswerPage.astro'
+
+const rows = [
+  { cells: ['24 or more pullover hoodies', 'The hoodie and your two-color logo. Artwork setup is free on your first order.', '$25 each'] },
+  { cells: ['Example: 24 hoodies', '24 hoodies with the same two-color logo', '$600'] },
+  { cells: ['Example: 48 hoodies', '48 hoodies with the same two-color logo', '$1,200'] },
+  { cells: ['Fewer than 24 hoodies', 'Send the count and logo and we price the smaller run', 'Quoted'] },
+  { cells: ['Logo with three or more colors', 'We can review a two-color version or price the extra colors', 'Quoted'] },
+  { cells: ['A second print location', 'Back, sleeve, or hood print added to the front logo', 'Quoted'] },
+  { cells: ['Embroidered logo', 'A stitched chest logo instead of a print', 'Quoted'] },
+  { cells: ['Zip, heavyweight, or name-brand hoodies', 'A different hoodie from the one in the $25 offer', 'Quoted'] },
+  { cells: ['Hi-vis or safety-rated hoodies', 'The employer and garment maker approve the exact product and decoration first', 'Quoted'] },
+  { cells: ['Shipping, tax, and size-specific pricing', 'Listed on your written quote', 'Quoted'] },
+]
+
+const faqs = [
+  { q: 'How much do custom logo hoodies cost?', a: 'At Bighorn Threads, a pullover hoodie with your two-color logo is $25 each with a 24-piece minimum. Embroidery, extra colors, extra print locations, other hoodie styles, and smaller orders are quoted in writing.' },
+  { q: 'What is the minimum order for custom hoodies?', a: 'The $25 price starts at 24 hoodies. For fewer than 24, send the count and your logo, and we will quote the smaller run.' },
+  { q: 'Can I order just one custom hoodie with my logo?', a: 'The $25 crew price needs 24 pieces. Ask about a smaller count with your logo attached, and the quote will show what is possible and what it costs.' },
+  { q: 'Is there a setup fee for custom hoodies?', a: 'Not on your first order. Artwork setup for your logo is free.' },
+  { q: 'Should a crew hoodie be printed or embroidered?', a: 'A printed two-color logo is what the $25 price covers. Embroidery suits a small chest logo; a large back design is usually printed, because a full back in thread takes a very high stitch count. We can quote both.' },
+  { q: 'Can different crew members get different sizes?', a: 'Yes. Send your size breakdown with the request. The quote confirms the available sizes and any size-specific pricing.' },
+  { q: 'Do you ship hoodies outside Las Vegas?', a: 'Yes. Your account is run from Las Vegas, and orders ship anywhere in the United States.' },
+  { q: 'How do I get an exact price?', a: 'Send your logo, the number of hoodies, the size breakdown, the color you want, and the delivery address. You get a written quote before anything is ordered.' },
+]
+---
+
+<AnswerPage
+  title="How Much Do Custom Logo Hoodies Cost for a Crew?"
+  description="Crew hoodies with your two-color logo are $25 each at 24 pieces, so 24 cost $600. See what is quoted separately, then get a written quote."
+  url="https://bighornthreads.com/how-much-do-custom-hoodies-cost/"
+  crumb="Custom Hoodie Cost"
+  kicker="Pricing Answer"
+  heading="How much do custom logo hoodies cost for a crew?"
+  answer="At Bighorn Threads, a pullover hoodie with your two-color logo is $25 each when you order 24 or more, so 24 hoodies come to $600 before shipping and tax. Embroidery, extra colors, extra print locations, other hoodie styles, and orders under 24 are quoted in writing before you approve anything."
+  tableKicker="Price Table"
+  tableHeading="What a crew hoodie order costs."
+  tableHeaders={['What you order', 'What is included', 'Price']}
+  rows={rows}
+  tableNote="Prices come from the current <a href='/offers/custom-hoodies/'>$25 custom hoodie offer</a>. Your written quote confirms the hoodie, sizes, colors, shipping, and tax."
+  sections={[
+    {
+      kicker: 'What Moves the Price',
+      heading: 'Four choices set the number.',
+      paragraphs: [
+        'Quantity comes first. The $25 price is built on 24 pieces of one hoodie with one two-color logo. Each choice you add on top of that gets its own line on the quote, so you can see what it costs.',
+        'Colors and locations come next. A logo with more than two colors, or a second print on the back or sleeve, adds work. If you want a large back print, it goes on its own quote line so you can decide with the number in front of you.',
+        'The decoration method matters. A printed logo is what the $25 price covers. Embroidery suits a small chest logo; read <a href="/blog/custom-branded-sweatshirts-vs-embroidered-hoodies/">printed sweatshirts vs embroidered hoodies</a> before you choose.',
+        'The hoodie itself matters too. Zip hoodies, heavyweight fleece, and name-brand workwear hoodies are priced separately. See the styles on our <a href="/custom-hoodies/">custom logo hoodies page</a>.',
+      ],
+    },
+    {
+      kicker: 'Budgeting',
+      heading: 'How to budget hoodies for a crew.',
+      paragraphs: [
+        'Count everyone who should wear the logo, including office staff and supervisors, then decide how many hoodies each person gets. Our <a href="/blog/how-many-shirts-per-crew-member-vegas/">pieces per crew member guide</a> helps with that count.',
+        'If field crews work near machinery, check site rules on hoods and drawcords with your safety lead before you order. Hi-vis or safety-rated hoodies follow the employer\'s requirements; see <a href="/custom-hi-vis-shirts-with-logo/">hi-vis shirts with a company logo</a>.',
+        'Building a bigger order with polos, tees, and hats? Our <a href="/cost-custom-apparel-team-of-50/">cost for a team of 50</a> page shows how to split it by role.',
+      ],
+    },
+  ]}
+  faqs={faqs}
+  related={[
+    { href: '/custom-hoodies/', title: 'Custom Logo Hoodies', desc: 'Hoodie styles, decoration, and sizing for teams.' },
+    { href: '/embroidered-polo-shirts-minimum-order/', title: 'Embroidered Polo Minimums', desc: '12 polos at $40 each, logo up to 8,000 stitches.' },
+    { href: '/uniform-rental-vs-buying-las-vegas/', title: 'Rent or Buy Uniforms', desc: 'When owning your crew gear makes sense.' },
+  ]}
+  ctaHeading="Price your crew's hoodies."
+  ctaBody="Send your logo, the count, and the sizes. You get a written quote before anything is ordered."
+  datePublished="2026-12-10"
+/>

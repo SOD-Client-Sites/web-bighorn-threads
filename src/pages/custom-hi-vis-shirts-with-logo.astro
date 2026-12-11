@@ -1,0 +1,67 @@
+---
+import AnswerPage from '@/components/AnswerPage.astro'
+
+const rows = [
+  { cells: ['Hi-vis short-sleeve tee', 'The ANSI/ISEA 107 class on the label, and the maker\'s decoration instructions', 'Quoted'] },
+  { cells: ['Hi-vis long-sleeve tee', 'The class on the label, sleeve coverage your employer requires, and decoration instructions', 'Quoted'] },
+  { cells: ['Hi-vis polo', 'The class on the label and where a chest logo is allowed', 'Quoted'] },
+  { cells: ['Hi-vis safety vest', 'The class, closure type, and the area available for a logo', 'Quoted'] },
+  { cells: ['Hi-vis hoodie or sweatshirt', 'The class on the label and site rules on hoods and drawcords', 'Quoted'] },
+  { cells: ['Safety-color shirt with no rating', 'A bright color only; it does not meet an ANSI/ISEA class', 'Quoted'] },
+  { cells: ['Printed or embroidered logo', 'The method and placement the garment maker approves', 'Quoted'] },
+]
+
+const faqs = [
+  { q: 'Can you put a company logo on a hi-vis shirt?', a: 'Often, yes, but the garment maker\'s decoration instructions decide where and how. A logo covers background material, so it has to fit the area the maker allows for that garment and class. We prepare a scaled proof for review before production.' },
+  { q: 'Who decides which hi-vis class my crew needs?', a: 'The employer, based on its hazard assessment and project or agency rules. Bighorn Threads quotes the garments you select; we do not choose the class for you.' },
+  { q: 'Does adding a logo affect ANSI compliance?', a: 'It can. Decoration may cover required background or reflective material. Review the exact garment and the scaled logo proof with the employer and the garment maker before production.' },
+  { q: 'Is there one maximum logo size for hi-vis shirts?', a: 'No. The available area depends on the garment, class, size, and design. Use the maker\'s decoration guide or written approval for the exact product.' },
+  { q: 'Is a safety yellow shirt the same as a hi-vis shirt?', a: 'No. A safety color alone does not make a garment ANSI/ISEA 107 rated. Check the label for the class and the maker\'s documents.' },
+  { q: 'Can Bighorn Threads certify a hi-vis garment?', a: 'No. The garment maker provides the classification and product documentation. Bighorn quotes the selected product and coordinates a decoration proposal for your review.' },
+  { q: 'How much do hi-vis shirts with a logo cost?', a: 'Hi-vis pricing is quoted per garment, because the shirt, class, logo, placement, and count all change the number. Send those details and you get a written quote.' },
+  { q: 'Do you ship hi-vis shirts outside Las Vegas?', a: 'Yes. Your account is run from Las Vegas, and orders ship anywhere in the United States.' },
+]
+---
+
+<AnswerPage
+  title="Hi-Vis Shirts with a Company Logo: Rules and Options"
+  description="You can add a logo to many hi-vis shirts, but the employer picks the ANSI class and the maker's rules set the logo area. See options and get a quote."
+  url="https://bighornthreads.com/custom-hi-vis-shirts-with-logo/"
+  crumb="Hi-Vis Shirts with Logo"
+  kicker="Safety Apparel Answer"
+  heading="Can you put a company logo on hi-vis shirts?"
+  answer="Yes, many hi-vis shirts can carry a company logo, but the employer chooses the ANSI/ISEA 107 class from its hazard assessment, and the garment maker's instructions set where a logo can go and how large it can be. Bighorn Threads quotes the exact shirt you select and prepares a scaled logo proof for your approval; hi-vis pricing is quoted per garment."
+  tableKicker="Options"
+  tableHeading="Hi-vis garments that can carry a logo."
+  tableHeaders={['Garment', 'What to confirm first', 'Price']}
+  rows={rows}
+  tableNote="For the full review process, read our <a href='/safety-compliance/ansi-107-hi-vis-guide/'>ANSI/ISEA 107 hi-vis guide</a>."
+  sections={[
+    {
+      kicker: 'The Rules',
+      heading: 'Three checks before a logo goes on.',
+      paragraphs: [
+        'First, the employer picks the class. <a href="https://safetyequipment.org/standards/ansi-isea-107/" rel="noopener" target="_blank">ANSI/ISEA 107</a> sets the classes for high-visibility apparel, and the employer matches a class to the job through its hazard assessment and any project or agency rules. Our <a href="/blog/ansi-107-class-2-vs-class-3-hi-vis-las-vegas/">Class 2 vs Class 3 guide</a> explains the difference.',
+        'Second, check the label and the maker\'s documents for the exact shirt. The class belongs to the finished garment as the maker designed it.',
+        'Third, review the decoration. A logo covers background or reflective material, embroidery adds thread and needle holes, and printing adds ink. Ask the maker to approve the logo size, method, and placement for that garment.',
+      ],
+    },
+    {
+      kicker: 'How We Quote',
+      heading: 'What to send for a hi-vis quote.',
+      paragraphs: [
+        'Send the class your employer requires, the garment style you want (tee, long sleeve, polo, vest, or hoodie), your logo, the sizes, and the count. We quote the selected product and a scaled logo proof for your safety lead to review before production.',
+        'Need vests? See <a href="/custom-safety-vests-las-vegas/">custom safety vests in Las Vegas</a>. For non-rated crew layers, compare <a href="/how-much-do-custom-hoodies-cost/">custom hoodie pricing</a>.',
+      ],
+    },
+  ]}
+  faqs={faqs}
+  related={[
+    { href: '/safety-compliance/ansi-107-hi-vis-guide/', title: 'ANSI 107 Hi-Vis Guide', desc: 'Selecting and decorating rated hi-vis apparel.' },
+    { href: '/custom-safety-vests-las-vegas/', title: 'Custom Safety Vests', desc: 'Hi-vis vests with your company logo.' },
+    { href: '/uniform-rental-vs-buying-las-vegas/', title: 'Rent or Buy Uniforms', desc: 'When owning your crew gear makes sense.' },
+  ]}
+  ctaHeading="Quote hi-vis shirts with your logo."
+  ctaBody="Send the required class, the garment, your logo, and the count. We send a written quote and a scaled proof."
+  datePublished="2026-12-10"
+/>

@@ -1,0 +1,68 @@
+---
+import AnswerPage from '@/components/AnswerPage.astro'
+
+const rows = [
+  { cells: ['12 or more polos', 'The polo and your embroidered logo up to 8,000 stitches. Digitizing is free on your first order.', '$40 each'] },
+  { cells: ['Example: 12 polos', '12 polos with the same left-chest logo', '$480'] },
+  { cells: ['Example: 25 polos', '25 polos with the same left-chest logo', '$1,000'] },
+  { cells: ['Fewer than 12 polos', 'Send the count and logo and we price the smaller run', 'Quoted'] },
+  { cells: ['Logo over 8,000 stitches', 'We check the stitch count and price the work outside the allowance', 'Quoted'] },
+  { cells: ['A second logo location', 'Sleeve, back yoke, or a name added to the chest logo', 'Quoted'] },
+  { cells: ['Name-brand or performance polos', 'A different polo from the one in the $40 offer', 'Quoted'] },
+  { cells: ['Screen-printed polos', 'A printed logo instead of embroidery', 'Quoted'] },
+  { cells: ['Shipping, tax, and size-specific pricing', 'Listed on your written quote', 'Quoted'] },
+]
+
+const faqs = [
+  { q: 'What is the minimum order for embroidered polo shirts?', a: 'At Bighorn Threads, the embroidered polo price of $40 each starts at 12 polos. For fewer than 12, send the count and your logo and we will quote the smaller run.' },
+  { q: 'How much does an embroidered polo cost?', a: 'Embroidered polos are $40 each at 12 pieces, with your logo up to 8,000 stitches included. Bigger logos, second locations, other polo styles, and smaller orders are quoted in writing.' },
+  { q: 'What does 8,000 stitches mean for my logo?', a: 'Stitch count is how much thread a logo takes. A typical left-chest logo fits a set number of stitches; a dense or large logo takes more. Send your logo and we check its stitch count against the 8,000-stitch allowance before you order.' },
+  { q: 'Is there a digitizing fee?', a: 'Digitizing is free on your first order. Digitizing turns your logo into the stitch file the embroidery machine follows.' },
+  { q: 'Can I order embroidered polos with no minimum?', a: 'The $40 price needs 12 polos. Ask about a smaller count with your logo attached, and the quote will show what is possible and what it costs.' },
+  { q: 'Can we mix sizes and colors in one order?', a: 'Include your size breakdown and preferred colors with the request. The quote confirms the available options and any size-specific pricing.' },
+  { q: 'Is screen printing cheaper than embroidery on polos?', a: 'It depends on the logo, the number of colors, and the count. We can quote both on the same polo so you can compare. Our decoration method guide explains the tradeoffs.' },
+  { q: 'Do you embroider polos for businesses outside Las Vegas?', a: 'Yes. Your account is run from Las Vegas, and orders ship anywhere in the United States.' },
+]
+---
+
+<AnswerPage
+  title="Embroidered Polo Shirts: Minimum Order and Price"
+  description="Embroidered polos are $40 each with a 12-piece minimum, logo up to 8,000 stitches included, free digitizing on your first order. See what is quoted."
+  url="https://bighornthreads.com/embroidered-polo-shirts-minimum-order/"
+  crumb="Polo Minimums and Pricing"
+  kicker="Pricing Answer"
+  heading="What is the minimum order for embroidered polos, and what do they cost?"
+  answer="At Bighorn Threads, the minimum for embroidered polos is 12 pieces at $40 each, with your logo embroidered up to 8,000 stitches and digitizing free on your first order. That makes 12 polos $480, and larger logos, second locations, other polo styles, or fewer than 12 pieces are quoted in writing."
+  tableKicker="Price Table"
+  tableHeading="What an embroidered polo order costs."
+  tableHeaders={['What you order', 'What is included', 'Price']}
+  rows={rows}
+  tableNote="Prices come from the current <a href='/offers/embroidered-polos/'>$40 embroidered polo offer</a>. Your written quote confirms the polo, sizes, colors, shipping, and tax."
+  sections={[
+    {
+      kicker: 'The Stitch Allowance',
+      heading: 'What 8,000 stitches covers.',
+      paragraphs: [
+        'Embroidery is priced by thread. The $40 price includes your logo up to 8,000 stitches, which is the allowance for a left-chest logo on this offer. A dense logo, small text, or a wide wordmark can run higher.',
+        'You do not have to count stitches yourself. Send the logo file and we check it against the allowance before you order. If it runs over, the extra is a separate line on the quote, or we can suggest a simpler version. Our <a href="/blog/logo-digitizing-101-embroidery/">logo digitizing guide</a> explains how the stitch file is built.',
+      ],
+    },
+    {
+      kicker: 'Why Minimums Exist',
+      heading: 'Why polos have a 12-piece start.',
+      paragraphs: [
+        'Every embroidery order carries fixed work: preparing the stitch file, setting up the machine, and checking the first piece. A minimum spreads that fixed work across enough pieces to hold a set price per polo. Our <a href="/blog/minimum-order-quantity-embroidery-screen-printing/">minimum order quantity guide</a> covers how minimums work across methods.',
+        'For a deeper look at what moves embroidery cost, read <a href="/blog/how-much-to-embroider-a-polo/">how much it costs to embroider a polo</a>. Las Vegas teams can see polo styles and colors on our <a href="/custom-polo-shirts-las-vegas/">custom polo shirts in Las Vegas</a> page.',
+      ],
+    },
+  ]}
+  faqs={faqs}
+  related={[
+    { href: '/custom-polo-shirts-las-vegas/', title: 'Custom Polos Las Vegas', desc: 'Polo styles, colors, and logo placement for local teams.' },
+    { href: '/how-much-do-custom-hoodies-cost/', title: 'Custom Hoodie Cost', desc: '24 hoodies at $25 each with a two-color logo.' },
+    { href: '/screen-printing-vs-dtg-vs-embroidery/', title: 'Decoration Methods', desc: 'Screen printing, DTG, and embroidery compared.' },
+  ]}
+  ctaHeading="Price your team's polos."
+  ctaBody="Send your logo, the count, and the sizes. We check the stitch count and send a written quote."
+  datePublished="2026-12-10"
+/>

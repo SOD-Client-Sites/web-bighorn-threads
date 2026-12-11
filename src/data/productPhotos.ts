@@ -53,7 +53,7 @@ const sets: [RegExp, PhotoKey[]][] = [
  [/carhartt/, ['carharttTee', 'carharttJacket', 'pants']],
  [/red-kap/, ['workShirt', 'workShirtBlack', 'labCoat']],
  [/port-authority/, ['polo', 'poloWhite', 'jacket', 'dressShirt']],
- [/custom-polo/, ['polo', 'poloWhite']],
+ [/custom-polo|polo-shirts-minimum/, ['polo', 'poloWhite']],
  [/bulwark|electric|nfpa|oil-gas|data-center/, ['fr', 'frKhaki', 'frCoverall', 'hardHat']],
  [/welder|steel/, ['frCoverall', 'fr', 'hardHat', 'pants']],
  [/kishigo|safety-vest|hi-vis|ansi|concrete|general-contractor/, ['vest', 'hivisTee', 'hivisLong', 'hardHat']],
