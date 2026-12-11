@@ -1,6 +1,6 @@
 # Bighorn Threads
 
-Visually stunning website for Bighorn Threads — a Las Vegas branded apparel and promotional products company specializing in construction and trades. DBA of [VP Promos](https://www.vp-promos.com).
+Visually stunning website for Bighorn Threads, a branded apparel and promotional products company based in Las Vegas that ships to businesses nationwide, with construction and trades as its core segment. DBA of [VP Promos](https://www.vp-promos.com).
 
 ## Quick Start
 
