@@ -38,7 +38,7 @@ const faqs = [
  },
  {
  q: 'How much does digitizing cost?',
- a: 'Your quote lists any setup charge for your artwork, and whether the file can be reused on later orders.',
+ a: 'Embroidery digitizing is $49 for a left chest or cap design and $99 for a jacket back. Your written quote shows any setup charge on your order.',
  },
  {
  q: 'Can you embroider on FR (flame-resistant) shirts without voiding the rating?',
@@ -55,6 +55,27 @@ const faqs = [
  {
  q: 'Do you do name embroidery for service uniforms?',
  a: 'Yes. Send a roster with spellings and we keep it with your order for reorders.',
+ },
+ {
+ q: 'Where can I get company logos embroidered in Las Vegas?',
+ a: 'Bighorn Threads takes embroidery orders from Las Vegas crews and teams. We are based on West Russell Road, and embroidery partners do the stitching. Call 702-904-8923 or send your logo for a written quote.',
+ },
+ {
+ q: 'Can you embroider polos for a team of 30?',
+ a: 'Yes. Send the logo, the sizes and the date you need them. The quote lists the price per polo and the timing.',
+ },
+]
+
+// These two questions are answered by visible sections on the page, so they go
+// into the FAQPage markup without repeating in the accordion.
+const sectionFaqs = [
+ {
+ q: 'How much does custom embroidery cost in Las Vegas?',
+ a: 'The price depends on the garment, the stitch count, the number of logo spots and the quantity. Digitizing your logo, which turns it into a stitch file, starts at $49. Embroidered polos have a published offer. Everything else is quoted in writing before you approve it.',
+ },
+ {
+ q: 'Do you have a walk-in embroidery shop?',
+ a: 'No. Bighorn Threads does not run its own embroidery machines, and this is not a walk-in shop. Our office is at 9205 W. Russell Rd, Ste 305, Las Vegas, NV 89148. Send your logo or call 702-904-8923, and we run the order with an embroidery partner.',
  },
 ]
 
@@ -79,7 +100,7 @@ const serviceSchema = {
 const faqSchema = {
  '@context': 'https://schema.org',
  '@type': 'FAQPage',
- mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+ mainEntity: [...sectionFaqs, ...faqs].map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 }
 ---
 
@@ -129,7 +150,7 @@ const faqSchema = {
  <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
  <aside class="border border-hairline bg-gold-500/5 p-7">
  <p class="mb-3 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-gold-700">Quick Answer</p>
- <p class="text-lg leading-relaxed text-charcoal sm:text-xl">We handle the garment, artwork, proof, and reorders for Las Vegas crews. Your quote lists price, minimums, and timing, plus any setup or rush cost.</p>
+ <p class="text-lg leading-relaxed text-charcoal sm:text-xl">Bighorn Threads handles custom embroidery in Las Vegas for crews and teams. We help you pick the garment, get you a proof, and stay on the order through delivery. Embroidery partners do the stitching. Your written quote lists the price, the minimum, the timing, and any setup or rush cost.</p>
  </aside>
  </div>
  </section>
@@ -173,6 +194,53 @@ const faqSchema = {
  </div>
  ))}
  </div>
+ </div>
+ </section>
+
+ <!-- Price, walk-in, what to send, who for -->
+ <section class="bg-concrete py-20 sm:py-24">
+ <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+ <h2 class="mb-4 font-heading text-3xl font-extrabold uppercase tracking-tight text-charcoal sm:text-4xl">How much does custom embroidery cost in Las Vegas?</h2>
+ <p class="mb-6 text-lg leading-relaxed text-charcoal">The price depends on the garment, the stitch count, the number of logo spots and the quantity. Digitizing your logo, which turns it into a stitch file, starts at $49. Embroidered polos have a published offer. Everything else is quoted in writing before you approve it.</p>
+ <div class="mb-6 overflow-hidden border border-hairline bg-panel">
+ <table class="w-full">
+ <thead class="bg-paper">
+ <tr class="border-b border-hairline">
+ <th class="px-6 py-4 text-left font-mono text-xs font-bold uppercase tracking-wider text-gold-600">What you need</th>
+ <th class="px-6 py-4 text-left font-mono text-xs font-bold uppercase tracking-wider text-gold-600">Price</th>
+ </tr>
+ </thead>
+ <tbody class="divide-y divide-hairline text-sm text-charcoal">
+ <tr><td class="px-6 py-4">Digitizing, left chest or cap</td><td class="px-6 py-4">$49</td></tr>
+ <tr><td class="px-6 py-4">Digitizing, jacket back</td><td class="px-6 py-4">$99</td></tr>
+ <tr><td class="px-6 py-4">Logo to vector art</td><td class="px-6 py-4">$49</td></tr>
+ <tr><td class="px-6 py-4">Vector art plus digitizing</td><td class="px-6 py-4">$79</td></tr>
+ <tr><td class="px-6 py-4">Embroidered polos</td><td class="px-6 py-4">See the current <a href="/embroidered-polo-shirts-minimum-order/" class="text-gold-600 underline decoration-gold-500/40 underline-offset-4 hover:decoration-gold-600">polo minimum and price</a></td></tr>
+ <tr><td class="px-6 py-4">Hats, jackets, work shirts, bags</td><td class="px-6 py-4">Quoted per order</td></tr>
+ </tbody>
+ </table>
+ </div>
+ <p class="mb-12 text-lg leading-relaxed text-charcoal"><a href="/offers/vector-digitizing/" class="text-gold-600 underline decoration-gold-500/40 underline-offset-4 hover:decoration-gold-600">See digitizing and vector art prices</a></p>
+
+ <h2 class="mb-4 font-heading text-3xl font-extrabold uppercase tracking-tight text-charcoal sm:text-4xl">Do you have a walk-in embroidery shop?</h2>
+ <p class="mb-12 text-lg leading-relaxed text-charcoal">No. Bighorn Threads does not run its own embroidery machines, and this is not a walk-in shop. Our office is at 9205 W. Russell Rd, Ste 305, Las Vegas, NV 89148. Send your logo or call 702-904-8923, and we run the order with an embroidery partner.</p>
+
+ <h2 class="mb-4 font-heading text-3xl font-extrabold uppercase tracking-tight text-charcoal sm:text-4xl">What do you need to send for a quote?</h2>
+ <p class="mb-4 text-lg leading-relaxed text-charcoal">Send these five things with your request:</p>
+ <ol class="mb-12 list-decimal space-y-2 pl-6 text-lg leading-relaxed text-charcoal">
+ <li>Your logo file, even a blurry one.</li>
+ <li>The garment you want, or the job your crew does.</li>
+ <li>How many pieces, by size if you know it.</li>
+ <li>Where the logo goes: left chest, back, sleeve or cap.</li>
+ <li>The date you need it. We'll tell you if it works.</li>
+ </ol>
+
+ <h2 class="mb-4 font-heading text-3xl font-extrabold uppercase tracking-tight text-charcoal sm:text-4xl">Who is this for?</h2>
+ <p class="mb-6 text-lg leading-relaxed text-charcoal">Crews and teams that need the same logo on the same gear: construction, HVAC, plumbing, electrical, landscaping, roofing, hospitality and office teams. If you want one custom item for yourself, we're probably not the right fit.</p>
+ <blockquote class="border-l-4 border-gold-500 pl-5 text-lg leading-relaxed text-charcoal">
+ &ldquo;I've worked with them for over 14 years for all my event promotional needs. From branded apparel to unique giveaways, their products are always high-quality and delivered on time. The embroidery work is especially impressive: clean, detailed, and consistent every time.&rdquo;
+ <footer class="mt-2 font-mono text-xs not-italic text-ash">Nadia G., client for 14 years</footer>
+ </blockquote>
  </div>
  </section>
 
