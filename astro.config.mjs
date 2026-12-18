@@ -24,6 +24,8 @@ export default defineConfig({
         '/offers/embroidered-polos/',
         '/offers/custom-hoodies/',
         '/offers/winter-crew-hoodies/',
+        '/offers/fleece-jacket/',
+        '/offers/hi-vis/',
         '/blog/rush-order-shirts-las-vegas-2-day-3-day-options/',
         '/blog/screen-printing-vs-embroidery-construction/',
         '/industries/construction-trades/las-vegas/',
